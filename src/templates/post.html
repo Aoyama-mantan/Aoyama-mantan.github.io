@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{summary}}">
+  <title>{{title}} · {{site_name}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>
+    (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="{{root}}assets/styles/tokens.css?v={{v}}">
+  <link rel="stylesheet" href="{{root}}assets/styles/base.css?v={{v}}">
+  <link rel="stylesheet" href="{{root}}assets/styles/components.css?v={{v}}">
+  <script type="module" src="{{root}}assets/scripts/main.js?v={{v}}"></script>
+</head>
+<body>
+  <canvas id="backdrop" aria-hidden="true"></canvas>
+
+  <header class="topbar topbar--doc">
+    <div class="topbar-left">
+      <a class="nav-link" href="{{root}}index.html#docs">← ARCHIVE</a>
+    </div>
+    <div class="topbar-right">
+      <a class="wordmark" href="{{root}}index.html" style="font-size: 1.2rem;">{{site_name}}</a>
+      <button type="button" class="theme-btn" aria-label="配色：自动（点击切换）" title="配色：自动（点击切换）">
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <article class="doc-card">
+      <p class="micro">{{meta}}</p>
+      <h1 class="doc-title">{{title}}</h1>
+      <div class="prose">
+        {{body}}
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span class="micro">© {{year}} {{site_name_upper}}</span>
+    <a class="nav-link" href="{{root}}index.html#docs">← BACK TO ARCHIVE</a>
+  </footer>
+</body>
+</html>

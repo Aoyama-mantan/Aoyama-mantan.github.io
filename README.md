@@ -1,0 +1,30 @@
+# Aoyama-mantan · Personal Site
+
+零框架现代静态个人网站与文档归档系统，灵感源自 [clarelab.moe](https://clarelab.moe/) 的极简建筑雾景与瑞士信号红排版美学。
+
+## 目录结构
+
+```text
+├── config/site.json              # 个人信息、时间线、项目展板与状态配置
+├── content/posts/                # Markdown 文章目录（_ 开头或 draft: true 自动跳过）
+├── src/
+│   ├── styles/                   # 模块化 CSS（tokens / base / components）
+│   ├── scripts/                  # 模块化 ES Scripts（theme / backdrop / motion / main）
+│   └── templates/                # 首页与文章阅读页 HTML 模板
+├── scripts/build.py              # 静态构建脚本（输出至 dist/）
+└── .github/workflows/deploy.yml  # GitHub Pages 官方 Actions 自动部署
+```
+
+## 本地预览
+
+```bash
+pip install -r scripts/requirements.txt
+python3 scripts/build.py
+python3 -m http.server 8000 --directory dist
+```
+
+## 部署到 GitHub Pages
+
+1. 将本仓库推送到 GitHub（默认分支 `main`）。
+2. 在仓库 **Settings → Pages → Build and deployment** 中将 Source 设为 **GitHub Actions**。
+3. 每次推送到 `main` 分支时，Workflow 会自动构建 `dist/` 并部署上线，不会在仓库里产生多余的机器人提交记录。

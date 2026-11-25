@@ -1,0 +1,63 @@
+/* Design Tokens — Atmospheric Editorial + Swiss Signal Minimalism */
+:root {
+  --bg: #f7f7f7;
+  --bg-veil: rgba(247, 247, 247, 0.80);
+  --bg-veil-strong: rgba(247, 247, 247, 0.93);
+  --ink: #1a1a1a;
+  --ink-muted: rgba(26, 26, 26, 0.56);
+  --ink-faint: rgba(26, 26, 26, 0.28);
+  --rule: rgba(26, 26, 26, 0.17);
+  --rule-strong: rgba(26, 26, 26, 0.72);
+  --red: #ec0000;
+  --tint: rgba(26, 26, 26, 0.055);
+  --plate: #e6e6e6;
+  --plate-grid: rgba(26, 26, 26, 0.07);
+  --plate-border: rgba(255, 255, 255, 0.85);
+  --shadow: 0 1.6rem 2.8rem -0.9rem rgba(0, 0, 0, 0.26);
+  --shadow-hover: 0 2.1rem 3.4rem -0.9rem rgba(0, 0, 0, 0.34);
+
+  --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "JetBrains Mono", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+
+  --max: 1160px;
+  --left: clamp(24px, 6vw, 92px);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e0f11;
+  --bg-veil: rgba(14, 15, 17, 0.82);
+  --bg-veil-strong: rgba(14, 15, 17, 0.94);
+  --ink: #ebebeb;
+  --ink-muted: rgba(235, 235, 235, 0.56);
+  --ink-faint: rgba(235, 235, 235, 0.28);
+  --rule: rgba(235, 235, 235, 0.16);
+  --rule-strong: rgba(235, 235, 235, 0.72);
+  --red: #ff2b2b;
+  --tint: rgba(235, 235, 235, 0.07);
+  --plate: #18191d;
+  --plate-grid: rgba(235, 235, 235, 0.06);
+  --plate-border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 1.6rem 2.8rem -0.9rem rgba(0, 0, 0, 0.65);
+  --shadow-hover: 0 2.2rem 3.6rem -0.9rem rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0e0f11;
+    --bg-veil: rgba(14, 15, 17, 0.82);
+    --bg-veil-strong: rgba(14, 15, 17, 0.94);
+    --ink: #ebebeb;
+    --ink-muted: rgba(235, 235, 235, 0.56);
+    --ink-faint: rgba(235, 235, 235, 0.28);
+    --rule: rgba(235, 235, 235, 0.16);
+    --rule-strong: rgba(235, 235, 235, 0.72);
+    --red: #ff2b2b;
+    --tint: rgba(235, 235, 235, 0.07);
+    --plate: #18191d;
+    --plate-grid: rgba(235, 235, 235, 0.06);
+    --plate-border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 1.6rem 2.8rem -0.9rem rgba(0, 0, 0, 0.65);
+    --shadow-hover: 0 2.2rem 3.6rem -0.9rem rgba(0, 0, 0, 0.8);
+  }
+}

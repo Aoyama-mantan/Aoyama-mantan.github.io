@@ -1,0 +1,79 @@
+{
+  "site": {
+    "name": "Aoyama-mantan",
+    "title": "Aoyama-mantan",
+    "description": "Aoyama-mantan · Personal Site & Digital Archive",
+    "kicker": "STATION 01 · DIGITAL ARCHIVE",
+    "tagline": "个人主页与研究笔记档案库 — 机器学习、推荐系统与极简网页实验。",
+    "year": "2026",
+    "repo": "https://github.com/Aoyama-mantan/Aoyama-mantan.github.io",
+    "github": "https://github.com/Aoyama-mantan"
+  },
+  "about": {
+    "paragraphs": [
+      "你好，我是 <strong>Aoyama-mantan</strong>。这里是我用于沉淀技术笔记、论文精读与个人实验的极简静态空间。",
+      "关注深度学习架构、推荐系统算法，以及干净克制的数字排版与交互设计。"
+    ],
+    "trace": [
+      {
+        "title": "Architecture Refactor",
+        "meta": "2026.11 · Zero-Framework Static Site"
+      },
+      {
+        "title": "Visual Redesign",
+        "meta": "2026.11 · Atmospheric Editorial Minimal"
+      },
+      {
+        "title": "Archive Genesis",
+        "meta": "2026.09 · Research Notes & Writing"
+      }
+    ],
+    "telemetry": [
+      {
+        "label": "STATUS",
+        "value": "ONLINE · PAGES",
+        "beacon": true
+      },
+      {
+        "label": "STACK",
+        "value": "VANILLA · PYTHON"
+      },
+      {
+        "label": "DEPLOY",
+        "value": "GITHUB ACTIONS"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "tag": "SYSTEM · STATIC SITE",
+      "plateTitle": "Personal Site",
+      "name": "个人网站引擎",
+      "cta": "GITHUB →",
+      "href": "https://github.com/Aoyama-mantan",
+      "external": true,
+      "schematic": "pipeline",
+      "description": "零框架模块化静态个人站，数据与模板分离，由 GitHub Actions 自动构建并部署。"
+    },
+    {
+      "tag": "RESEARCH · LAB",
+      "plateTitle": "ML & RecSys",
+      "name": "算法与实验项目",
+      "cta": "GITHUB →",
+      "href": "https://github.com/Aoyama-mantan",
+      "external": true,
+      "schematic": "graph",
+      "description": "围绕深度学习架构、推荐系统与信息检索展开的代码实验与开源探索。"
+    },
+    {
+      "tag": "ARCHIVE · WRITING",
+      "plateTitle": "Digital Archive",
+      "name": "文档归档空间",
+      "cta": "ARCHIVE →",
+      "href": "#docs",
+      "external": false,
+      "schematic": "matrix",
+      "description": "在 content/posts/ 中新增 Markdown 文件并推送，即可自动生成阅读页并更新索引。"
+    }
+  ]
+}
