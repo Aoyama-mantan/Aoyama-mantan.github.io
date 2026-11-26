@@ -19,17 +19,39 @@
 <body>
   <canvas id="backdrop" aria-hidden="true"></canvas>
 
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <mask id="mask-labour-rose-doc" maskContentUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200">
+        <rect x="-100" y="-100" width="200" height="200" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-linecap="round">
+          <path d="M-46 -82 C-64 -34 -40 14 12 22" stroke-width="12"/>
+          <path d="M50 -76 C68 -24 42 26 -18 36" stroke-width="12"/>
+          <path d="M-96 -6 C-66 42 -14 60 42 48" stroke-width="12.5"/>
+          <path d="M96 12 C68 54 26 70 -16 68" stroke-width="11"/>
+          <path d="M34 -34 C14 -58 -32 -48 -32 -18 C-32 6 16 10 22 -14 C25 -28 0 -34 -10 -20" stroke-width="8.5"/>
+        </g>
+      </mask>
+      <symbol id="emblem-labour-rose" viewBox="-100 -95 200 190">
+        <g mask="url(#mask-labour-rose-doc)" fill="currentColor">
+          <path d="M-48 -44 C-36 -84 34 -86 50 -44 C42 -10 -38 -10 -48 -44 Z"/>
+          <path d="M-18 -64 C-58 -76 -94 -48 -90 -8 C-86 28 -56 54 -14 52 C6 24 4 -32 -18 -64 Z"/>
+          <path d="M16 -60 C58 -70 94 -38 90 4 C86 40 52 62 10 58 C-8 28 -4 -26 16 -60 Z"/>
+          <path d="M-82 -2 C-92 40 -56 82 -4 84 C28 84 48 66 50 42 C18 24 -44 16 -82 -2 Z"/>
+          <path d="M84 6 C88 48 48 88 -12 86 C-44 84 -64 66 -64 46 C-24 36 44 24 84 6 Z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
   <header class="topbar topbar--doc">
     <div class="topbar-left">
       <a class="nav-link" href="{{root}}index.html#docs">← ARCHIVE</a>
     </div>
     <div class="topbar-right">
       <a class="wordmark" href="{{root}}index.html" style="font-size: 1.2rem;">{{site_name}}</a>
-      <button type="button" class="bloom-btn js-bloom" aria-label="拂花：轻落波斯菊与玫瑰花瓣" title="拂花：轻落波斯菊与玫瑰花瓣">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="12" cy="12" r="2.1" fill="var(--gold)" stroke="none"/>
-          <path d="M12 3.2c1.4 2.1 1.4 4.8 0 6.6-1.4-1.8-1.4-4.5 0-6.6zM12 14.2c1.4 1.8 1.4 4.5 0 6.6-1.4-2.1-1.4-4.8 0-6.6zM3.2 12c2.1-1.4 4.8-1.4 6.6 0-1.8 1.4-4.5 1.4-6.6 0zM14.2 12c1.8-1.4 4.5-1.4 6.6 0-2.1 1.4-4.8 1.4-6.6 0z"/>
-          <path d="M5.8 5.8c2.4.5 4.3 2.4 4.7 4.7-2.3-.4-4.2-2.3-4.7-4.7zM13.5 13.5c2.3.4 4.2 2.3 4.7 4.7-2.4-.5-4.3-2.4-4.7-4.7zM18.2 5.8c-.5 2.4-2.4 4.3-4.7 4.7.4-2.3 2.3-4.2 4.7-4.7zM10.5 13.5c-.4 2.3-2.3 4.2-4.7 4.7.5-2.4 2.4-4.3 4.7-4.7z"/>
+      <button type="button" class="bloom-btn js-bloom" aria-label="拂花：漫散缤纷花朵与花瓣" title="拂花：漫散缤纷花朵与花瓣">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <use href="#emblem-labour-rose" x="0" y="0" width="40" height="40"/>
         </svg>
       </button>
       <button type="button" class="theme-btn" aria-label="配色：自动（点击切换）" title="配色：自动（点击切换）">
@@ -48,15 +70,11 @@
         {{body}}
       </div>
       <div class="doc-fleuron" aria-hidden="true">
-        <svg viewBox="0 0 120 32" fill="none" stroke="currentColor">
-          <line x1="6" y1="16" x2="42" y2="16" stroke="var(--rule-strong)"/>
-          <line x1="78" y1="16" x2="114" y2="16" stroke="var(--rule-strong)"/>
-          <g transform="translate(60 16)">
-            <ellipse rx="2.6" ry="9" stroke="var(--cosmos)" stroke-width="0.9"/>
-            <ellipse rx="2.6" ry="9" transform="rotate(45)" stroke="var(--cosmos)" stroke-width="0.9"/>
-            <ellipse rx="2.6" ry="9" transform="rotate(90)" stroke="var(--red)" stroke-width="0.9"/>
-            <ellipse rx="2.6" ry="9" transform="rotate(135)" stroke="var(--cosmos)" stroke-width="0.9"/>
-            <circle r="2.4" fill="var(--gold)" stroke="none"/>
+        <svg viewBox="0 0 120 34" fill="none">
+          <line x1="6" y1="17" x2="42" y2="17" stroke="var(--rule-strong)"/>
+          <line x1="78" y1="17" x2="114" y2="17" stroke="var(--rule-strong)"/>
+          <g style="color:var(--red)">
+            <use href="#emblem-labour-rose" x="45" y="2" width="30" height="30"/>
           </g>
         </svg>
       </div>

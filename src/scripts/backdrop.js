@@ -15,200 +15,259 @@ function isDarkTheme() {
 }
 
 /**
- * 1. Flat Cosmos (平面波斯菊) — Bold 8-petal notched silhouette, pure solid matte colors, zero gradients/shadows
+ * Evaluate cubic Bezier point & analytical tangent for razor-sharp tapered negative-space ribbons
  */
-function drawFlatCosmos(ctx, radius, pal) {
+function cubicPoint(p0, p1, p2, p3, t) {
+  const mt = 1 - t;
+  const x = mt * mt * mt * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t * t * t * p3[0];
+  const y = mt * mt * mt * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t * t * t * p3[1];
+  return [x, y];
+}
+
+function cubicTangent(p0, p1, p2, p3, t) {
+  const mt = 1 - t;
+  const dx = 3 * mt * mt * (p1[0] - p0[0]) + 6 * mt * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]);
+  const dy = 3 * mt * mt * (p1[1] - p0[1]) + 6 * mt * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
+  const len = Math.hypot(dx, dy) || 1;
+  return [dx / len, dy / len];
+}
+
+function fillTaperedBezierRibbon(g, p0, p1, p2, p3, wStart, wEnd, power = 0.85, steps = 30) {
+  const left = [];
+  const right = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const [x, y] = cubicPoint(p0, p1, p2, p3, t);
+    const [tx, ty] = cubicTangent(p0, p1, p2, p3, t);
+    const nx = -ty;
+    const ny = tx;
+    const halfW = 0.5 * (wStart + (wEnd - wStart) * Math.pow(t, power));
+    left.push([x + nx * halfW, y + ny * halfW]);
+    right.push([x - nx * halfW, y - ny * halfW]);
+  }
+  g.beginPath();
+  g.moveTo(left[0][0], left[0][1]);
+  for (let i = 1; i <= steps; i++) g.lineTo(left[i][0], left[i][1]);
+  for (let i = steps; i >= 0; i--) g.lineTo(right[i][0], right[i][1]);
+  g.closePath();
+  g.fill();
+}
+
+/**
+ * 1. UK Labour Party Style Rose (英式现代负空间玫瑰 — Variant A: Iconic 3/4 Swirling Cupped Rose)
+ *    Constructed on a normalized [-100, 100] coordinate system:
+ *    Single solid flat color + bold asymmetric swirling petal lobes + tapered negative-space knockout channels!
+ */
+function renderLabourRoseCup(g, color) {
+  g.fillStyle = color;
+
+  // Step 1: Sculpt lush asymmetric cupped rose silhouette from 5 organic overlapping rose petals
+  // (a) Upper-center crown petalarching behind the bud
+  g.beginPath();
+  g.moveTo(-48, -44);
+  g.bezierCurveTo(-36, -84, 34, -86, 50, -44);
+  g.bezierCurveTo(42, -10, -38, -10, -48, -44);
+  g.closePath();
+  g.fill();
+
+  // (b) Left sweeping unfurling wing petal (signature flared left rose petal)
+  g.beginPath();
+  g.moveTo(-18, -64);
+  g.bezierCurveTo(-58, -76, -94, -48, -90, -8);
+  g.bezierCurveTo(-86, 28, -56, 54, -14, 52);
+  g.bezierCurveTo(6, 24, 4, -32, -18, -64);
+  g.closePath();
+  g.fill();
+
+  // (c) Right sweeping unfurling wing petal
+  g.beginPath();
+  g.moveTo(16, -60);
+  g.bezierCurveTo(58, -70, 94, -38, 90, 4);
+  g.bezierCurveTo(86, 40, 52, 62, 10, 58);
+  g.bezierCurveTo(-8, 28, -4, -26, 16, -60);
+  g.closePath();
+  g.fill();
+
+  // (d) Lower-left full rounded rose cup cheek
+  g.beginPath();
+  g.moveTo(-82, -2);
+  g.bezierCurveTo(-92, 40, -56, 82, -4, 84);
+  g.bezierCurveTo(28, 84, 48, 66, 50, 42);
+  g.bezierCurveTo(18, 24, -44, 16, -82, -2);
+  g.closePath();
+  g.fill();
+
+  // (e) Lower-right sweeping base cradle petal
+  g.beginPath();
+  g.moveTo(84, 6);
+  g.bezierCurveTo(88, 48, 48, 88, -12, 86);
+  g.bezierCurveTo(-44, 84, -64, 66, -64, 46);
+  g.bezierCurveTo(-24, 36, 44, 24, 84, 6);
+  g.closePath();
+  g.fill();
+
+  // Step 2: Carve bold, sweeping UK Labour-style negative-space petal channels (true alpha knockout!)
+  g.save();
+  g.globalCompositeOperation = 'destination-out';
+  g.fillStyle = '#000';
+
+  // Channel 1: Left upper wing overlap cut — enters wide from top-left notch, sweeps inward beneath bud
+  fillTaperedBezierRibbon(g, [-46, -82], [-64, -34], [-40, 14], [12, 22], 14, 0, 0.88);
+
+  // Channel 2: Right upper wing overlap cut — enters wide from top-right notch, interlocks below Channel 1!
+  fillTaperedBezierRibbon(g, [50, -76], [68, -24], [42, 26], [-18, 36], 14, 0, 0.88);
+
+  // Channel 3: Lower-left cradling petal cut — enters from left waist notch, sweeps across lower cup
+  fillTaperedBezierRibbon(g, [-96, -6], [-66, 42], [-14, 60], [42, 48], 14.5, 0, 0.85);
+
+  // Channel 4: Lower-right outer petal fold — enters from right lower cheek, tucks smoothly under
+  fillTaperedBezierRibbon(g, [96, 12], [68, 54], [26, 70], [-16, 68], 13, 0, 0.85);
+
+  // Channel 5: Iconic C1-smooth inner spiral rosebud swirl at the heart of the cup!
+  fillTaperedBezierRibbon(g, [36, -32], [18, -58], [-32, -50], [-32, -18], 10.5, 7.6, 1.0);
+  fillTaperedBezierRibbon(g, [-32, -18], [-32, 8], [16, 12], [22, -12], 7.6, 5.2, 1.0);
+  fillTaperedBezierRibbon(g, [22, -12], [26, -28], [2, -34], [-8, -20], 5.2, 0, 0.85);
+
+  g.restore();
+}
+
+/**
+ * 2. UK Labour / Modernist Pinwheel Rose (英式现代旋涡玫瑰 — Variant B: 5-Petal Swirling Emblem)
+ */
+function renderSwirlRoseEmblem(g, color) {
+  g.fillStyle = color;
+
+  // 5 plump asymmetric swirling rose lobes
+  for (let i = 0; i < 5; i++) {
+    g.save();
+    g.rotate((i / 5) * Math.PI * 2);
+    g.beginPath();
+    g.moveTo(0, -16);
+    g.bezierCurveTo(-48, -32, -62, -88, -8, -90);
+    g.bezierCurveTo(44, -92, 64, -44, 28, -8);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+  g.beginPath();
+  g.arc(0, 0, 58, 0, Math.PI * 2);
+  g.fill();
+
+  // Carve 5 bold pinwheel negative-space channels + inner spiral comma
+  g.save();
+  g.globalCompositeOperation = 'destination-out';
+  g.fillStyle = '#000';
+  for (let i = 0; i < 5; i++) {
+    g.save();
+    g.rotate((i / 5) * Math.PI * 2);
+    fillTaperedBezierRibbon(g, [36, -94], [52, -52], [32, -16], [-12, -18], 13.5, 0, 0.85);
+    g.restore();
+  }
+  // Central spiral bud knockout
+  fillTaperedBezierRibbon(g, [18, -10], [16, -28], [-16, -26], [-16, -4], 7.5, 4.5, 1.0);
+  fillTaperedBezierRibbon(g, [-16, -4], [-16, 16], [14, 16], [8, -2], 4.5, 0, 0.9);
+  g.restore();
+}
+
+/**
+ * 3. Modernist Negative-Space Cosmos (现代负空间波斯菊 — Pure single-color emblem matching the Labour Rose aesthetic)
+ */
+function renderEmblemCosmos(g, color) {
+  g.fillStyle = color;
+
   const petalCount = 8;
-  const len = radius;
-  const halfW = radius * 0.32;
-
-  // Flat 8-petaled scalloped silhouette
-  ctx.fillStyle = pal.petal;
   for (let i = 0; i < petalCount; i++) {
-    ctx.save();
-    ctx.rotate((i / petalCount) * Math.PI * 2);
-    ctx.beginPath();
-    ctx.moveTo(0, -radius * 0.08);
-    ctx.bezierCurveTo(-halfW * 0.5, -len * 0.34, -halfW * 1.12, -len * 0.72, -halfW * 0.88, -len * 0.94);
-    ctx.quadraticCurveTo(-halfW * 0.52, -len * 1.03, -halfW * 0.28, -len * 0.93);
-    ctx.quadraticCurveTo(0, -len * 1.05, halfW * 0.28, -len * 0.93);
-    ctx.quadraticCurveTo(halfW * 0.52, -len * 1.03, halfW * 0.88, -len * 0.94);
-    ctx.bezierCurveTo(halfW * 1.12, -len * 0.72, halfW * 0.5, -len * 0.34, 0, -radius * 0.08);
-    ctx.closePath();
-    ctx.fill();
-
-    // Crisp flat graphic crease line down center of petal
-    ctx.strokeStyle = pal.detail;
-    ctx.lineWidth = Math.max(1, radius * 0.026);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(0, -radius * 0.24);
-    ctx.lineTo(0, -len * 0.72);
-    ctx.stroke();
-    ctx.restore();
+    g.save();
+    g.rotate((i / petalCount) * Math.PI * 2);
+    // Separated plump obovate 3-notched cosmos petal (leaves crisp negative-space gaps between petals)
+    g.beginPath();
+    g.moveTo(-5, -28);
+    g.bezierCurveTo(-18, -46, -28, -72, -22, -90);
+    g.quadraticCurveTo(-14, -97, -8, -89);
+    g.quadraticCurveTo(0, -99, 8, -89);
+    g.quadraticCurveTo(14, -97, 22, -90);
+    g.bezierCurveTo(28, -72, 18, -46, 5, -28);
+    g.closePath();
+    g.fill();
+    g.restore();
   }
 
-  // Flat inner collar disc
-  ctx.fillStyle = pal.detail;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.25, 0, Math.PI * 2);
-  ctx.fill();
+  // Solid center button separated from petals by crisp negative-space ring
+  g.beginPath();
+  g.arc(0, 0, 19, 0, Math.PI * 2);
+  g.fill();
 
-  // Flat marigold pollen center
-  ctx.fillStyle = pal.center;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.19, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Crisp flat stamen dots around center
-  ctx.fillStyle = pal.dots;
-  for (let d = 0; d < 8; d++) {
-    const a = (d / 8) * Math.PI * 2 + Math.PI / 8;
-    ctx.beginPath();
-    ctx.arc(Math.cos(a) * radius * 0.29, Math.sin(a) * radius * 0.29, Math.max(1.2, radius * 0.032), 0, Math.PI * 2);
-    ctx.fill();
+  // Negative-space petal pleat cutouts + inner stamen ring cutout
+  g.save();
+  g.globalCompositeOperation = 'destination-out';
+  g.fillStyle = '#000';
+  for (let i = 0; i < petalCount; i++) {
+    g.save();
+    g.rotate((i / petalCount) * Math.PI * 2);
+    fillTaperedBezierRibbon(g, [0, -32], [0, -46], [0, -60], [0, -74], 4.2, 0, 0.9, 12);
+    g.restore();
   }
+  g.lineWidth = 4.2;
+  g.beginPath();
+  g.arc(0, 0, 10.5, 0, Math.PI * 2);
+  g.stroke();
+  g.restore();
 }
 
 /**
- * 2. Flat Rose (平面玫瑰) — Modern Marimekko/Matisse geometric layered rosette, pure flat color blocks
+ * 4. Modernist Negative-Space Floret (四瓣负空间小花徽章)
  */
-function drawFlatRose(ctx, radius, pal) {
-  // Outer 5-lobed lush flat rosette
-  ctx.fillStyle = pal.outer;
-  for (let i = 0; i < 5; i++) {
-    ctx.save();
-    ctx.rotate((i / 5) * Math.PI * 2);
-    const yOff = -radius * 0.34;
-    const pR = radius * 0.56;
-    ctx.beginPath();
-    ctx.arc(0, yOff, pR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.68, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Middle rotated 5-petal cupped flat layer
-  ctx.fillStyle = pal.mid;
-  for (let i = 0; i < 5; i++) {
-    ctx.save();
-    ctx.rotate((i / 5) * Math.PI * 2 + 0.62);
-    const len = radius * 0.66;
-    const wid = radius * 0.48;
-    ctx.beginPath();
-    ctx.moveTo(0, radius * 0.08);
-    ctx.bezierCurveTo(-wid, -len * 0.1, -wid * 0.95, -len * 0.95, 0, -len * 0.92);
-    ctx.bezierCurveTo(wid * 0.95, -len * 0.95, wid, -len * 0.1, 0, radius * 0.08);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // Crisp flat graphic petal-arc cutouts separating rose layers
-  ctx.strokeStyle = pal.cutout;
-  ctx.lineWidth = Math.max(1.4, radius * 0.042);
-  ctx.lineCap = 'round';
-  for (let i = 0; i < 5; i++) {
-    const start = (i / 5) * Math.PI * 2 + 0.15;
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.56, start, start + 0.78);
-    ctx.stroke();
-  }
-
-  // Inner 4-petal rose core
-  ctx.fillStyle = pal.inner;
+function renderEmblemFloret(g, color) {
+  g.fillStyle = color;
   for (let i = 0; i < 4; i++) {
-    ctx.save();
-    ctx.rotate((i / 4) * Math.PI * 2 + 0.35);
-    ctx.beginPath();
-    ctx.ellipse(0, -radius * 0.16, radius * 0.24, radius * 0.20, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    g.save();
+    g.rotate((i / 4) * Math.PI * 2 + 0.2);
+    g.beginPath();
+    g.moveTo(-6, -18);
+    g.bezierCurveTo(-44, -38, -42, -88, 0, -92);
+    g.bezierCurveTo(42, -88, 44, -38, 6, -18);
+    g.closePath();
+    g.fill();
+    g.restore();
   }
+  g.beginPath();
+  g.arc(0, 0, 13, 0, Math.PI * 2);
+  g.fill();
 
-  // Crisp flat spiral curl at rose heart
-  ctx.strokeStyle = pal.cutout;
-  ctx.lineWidth = Math.max(1.3, radius * 0.038);
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.22, 0.2, Math.PI * 1.45);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(radius * 0.03, 0, radius * 0.10, Math.PI * 0.8, Math.PI * 2.15);
-  ctx.stroke();
+  g.save();
+  g.globalCompositeOperation = 'destination-out';
+  g.lineWidth = 5.5;
+  g.beginPath();
+  g.arc(0, 0, 15, 0, Math.PI * 2);
+  g.stroke();
+  g.restore();
 }
 
 /**
- * 3. Flat Camellia / Anemone (平面山茶 / 银莲花) — Clean rounded flat petals + starry dot ring
+ * Build crisp high-DPI offscreen emblem sprite so negative-space channels are true alpha=0
  */
-function drawFlatCamellia(ctx, radius, pal) {
-  // Outer 6 rounded flat petals
-  ctx.fillStyle = pal.outer;
-  for (let i = 0; i < 6; i++) {
-    ctx.save();
-    ctx.rotate((i / 6) * Math.PI * 2);
-    ctx.beginPath();
-    ctx.ellipse(0, -radius * 0.52, radius * 0.36, radius * 0.48, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
+function createEmblemSprite(kind, color) {
+  const size = 240;
+  const off = document.createElement('canvas');
+  off.width = size;
+  off.height = size;
+  const g = off.getContext('2d');
+  g.translate(size / 2, size / 2);
+  const scale = (size * 0.45) / 100;
+  g.scale(scale, scale);
 
-  // Inner 6 rotated flat petals
-  ctx.fillStyle = pal.inner;
-  for (let i = 0; i < 6; i++) {
-    ctx.save();
-    ctx.rotate((i / 6) * Math.PI * 2 + Math.PI / 6);
-    ctx.beginPath();
-    ctx.ellipse(0, -radius * 0.38, radius * 0.27, radius * 0.36, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+  if (kind === 'labour_rose') {
+    renderLabourRoseCup(g, color);
+  } else if (kind === 'swirl_rose') {
+    renderSwirlRoseEmblem(g, color);
+  } else if (kind === 'cosmos') {
+    renderEmblemCosmos(g, color);
+  } else {
+    renderEmblemFloret(g, color);
   }
-
-  // Flat contrasting button eye
-  ctx.fillStyle = pal.eye;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.20, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Ring of crisp flat stamen dots
-  ctx.fillStyle = pal.dots;
-  for (let s = 0; s < 10; s++) {
-    const a = (s / 10) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.arc(Math.cos(a) * radius * 0.28, Math.sin(a) * radius * 0.28, Math.max(1.3, radius * 0.036), 0, Math.PI * 2);
-    ctx.fill();
-  }
+  return off;
 }
 
-/**
- * 4. Flat Hydrangea / Plum Floret (平面四瓣绣球小花) — Crisp 4-petal flat silhouette
- */
-function drawFlatHydrangea(ctx, radius, pal) {
-  ctx.fillStyle = pal.petal;
-  for (let i = 0; i < 4; i++) {
-    ctx.save();
-    ctx.rotate((i / 4) * Math.PI * 2 + 0.2);
-    const len = radius * (i % 2 === 0 ? 1.0 : 0.92);
-    const wid = radius * 0.58;
-    ctx.beginPath();
-    ctx.moveTo(0, -radius * 0.04);
-    ctx.bezierCurveTo(-wid, -len * 0.28, -wid * 0.88, -len * 0.96, 0, -len);
-    ctx.bezierCurveTo(wid * 0.88, -len * 0.96, wid, -len * 0.28, 0, -radius * 0.04);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  ctx.fillStyle = pal.center;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.17, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-/**
- * Flat 2D petal silhouette (no 3D perspective squash)
- */
 function drawFlatPetal(ctx, size, color) {
   ctx.fillStyle = color;
   ctx.beginPath();
@@ -226,98 +285,88 @@ export function initBackdrop() {
   if (!ctx) return;
 
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  const rand = mulberry32(20261129);
+  const rand = mulberry32(20261130);
 
-  // Pure solid flat graphic color palettes (Light & Dark modes)
-  const buildPalettes = (dark) => ({
-    cosmos: [
-      // 0: Sakura Pink Cosmos
-      { petal: dark ? '#e86f9c' : '#f48fb1', detail: dark ? '#b83b6a' : '#d95382', center: '#f5bc38', dots: '#fff3b8' },
-      // 1: Sunset Apricot / Yellow Cosmos
-      { petal: dark ? '#eb9446' : '#f7a859', detail: dark ? '#ba5c18' : '#d97228', center: '#ffd25a', dots: '#fff7d6' },
-      // 2: Misty Lavender Cosmos
-      { petal: dark ? '#9c7ae0' : '#b294f0', detail: dark ? '#6946b5' : '#805bd1', center: '#f5c042', dots: '#fff3c4' },
-      // 3: Warm Cream / Shell White Cosmos
-      { petal: dark ? '#e8dfd5' : '#f2e4d8', detail: dark ? '#c48698' : '#d98a9e', center: '#eb6b56', dots: '#ffd166' },
-      // 4: Poppy Crimson Cosmos
-      { petal: dark ? '#d9385e' : '#e3496d', detail: dark ? '#911534' : '#ab1d40', center: '#f7c548', dots: '#fff2bd' },
-    ],
-    rose: [
-      // 0: Velvet Crimson Rose
-      { outer: '#d9385a', mid: '#b82243', inner: '#8c142f', cutout: dark ? '#ffb8c9' : '#ffdbe3' },
-      // 1: Juliet Peach & Champagne Rose
-      { outer: dark ? '#ebaa83' : '#f7be99', mid: '#e3885d', inner: '#c46039', cutout: '#fff3e8' },
-      // 2: Ocean Song Lilac Rose
-      { outer: dark ? '#ab87de' : '#c2a3f2', mid: '#8f67cc', inner: '#6c43ab', cutout: '#f5edff' },
-      // 3: Buttercup / Golden Tea Rose
-      { outer: dark ? '#e8c254' : '#f7d56e', mid: '#dea52f', inner: '#b87d14', cutout: '#fff9de' },
-      // 4: Coral Blush Rose
-      { outer: dark ? '#e8798d' : '#f595a6', mid: '#d4536b', inner: '#a82f47', cutout: '#ffe8ec' },
-    ],
-    camellia: [
-      // 0: Cornflower Sky-Blue Anemone
-      { outer: dark ? '#5b93de' : '#74abf2', inner: dark ? '#79acef' : '#96c2fa', eye: '#292654', dots: '#ffd166' },
-      // 1: Celadon Mint Blossom
-      { outer: dark ? '#54b39e' : '#6cc9b4', inner: dark ? '#73ccb8' : '#8edbce', eye: '#244d44', dots: '#f7c95c' },
-      // 2: Shell Blush Camellia
-      { outer: dark ? '#e69cb2' : '#f7b7ca', inner: dark ? '#f2b8c9' : '#fcd2df', eye: '#c9385b', dots: '#ffe07d' },
-    ],
-    hydrangea: [
-      { petal: dark ? '#659ee8' : '#7eb3f7', center: '#ffd15c' }, // Sky Blue
-      { petal: dark ? '#a982e3' : '#be9cf2', center: '#ffd666' }, // Lilac
-      { petal: dark ? '#eb9559' : '#f7ab74', center: '#d93b5e' }, // Peach
-      { petal: dark ? '#e6759a' : '#f490b1', center: '#ffd15c' }, // Pink
-    ],
-    petals: [
-      '#e3496d', // Crimson
-      '#f48fb1', // Sakura Pink
-      '#f7a859', // Apricot
-      '#b294f0', // Lavender
-      '#74abf2', // Sky Blue
-      '#6cc9b4', // Celadon Mint
-    ],
-  });
-
-  // Appropriately enlarged (~1.8x - 2.1x) well-spaced flat blossoms!
-  // Radii range from 26px (small florets) to 44-56px (medium blooms) to 64-74px (hero statement flowers)
-  const blossoms = [
-    // Upper & left-upper airy accents
-    { kind: 'cosmos', variety: 2, x: 0.11, y: 0.17, r: 38, parallax: 0.25, rot: 0.25, vrot: 0.0012, phase: 0.4, alpha: 0.86 },
-    { kind: 'hydrangea', variety: 0, x: 0.26, y: 0.12, r: 25, parallax: 0.20, rot: 0.90, vrot: -0.0016, phase: 1.3, alpha: 0.84 },
-    { kind: 'rose', variety: 1, x: 0.41, y: 0.19, r: 44, parallax: 0.30, rot: 1.80, vrot: 0.0010, phase: 2.1, alpha: 0.90 },
-    { kind: 'camellia', variety: 0, x: 0.58, y: 0.13, r: 42, parallax: 0.28, rot: 0.70, vrot: -0.0013, phase: 2.9, alpha: 0.90 },
-    { kind: 'cosmos', variety: 3, x: 0.76, y: 0.15, r: 48, parallax: 0.34, rot: 1.40, vrot: 0.0011, phase: 3.7, alpha: 0.92 },
-    { kind: 'hydrangea', variety: 1, x: 0.91, y: 0.16, r: 28, parallax: 0.24, rot: 0.40, vrot: -0.0017, phase: 4.4, alpha: 0.88 },
-
-    // Center & Right statement blossoms (Large, flat, graphic!)
-    { kind: 'cosmos', variety: 1, x: 0.49, y: 0.45, r: 54, parallax: 0.42, rot: 0.55, vrot: 0.0011, phase: 0.8, alpha: 0.93 },
-    { kind: 'rose', variety: 0, x: 0.67, y: 0.42, r: 66, parallax: 0.52, rot: 0.45, vrot: -0.0009, phase: 1.6, alpha: 0.95 },
-    { kind: 'camellia', variety: 2, x: 0.84, y: 0.34, r: 52, parallax: 0.44, rot: 2.20, vrot: 0.0012, phase: 2.4, alpha: 0.93 },
-    { kind: 'hydrangea', variety: 2, x: 0.58, y: 0.63, r: 29, parallax: 0.32, rot: 0.20, vrot: -0.0018, phase: 3.1, alpha: 0.88 },
-    { kind: 'cosmos', variety: 0, x: 0.78, y: 0.62, r: 70, parallax: 0.56, rot: 1.65, vrot: 0.0010, phase: 3.9, alpha: 0.95 },
-    { kind: 'rose', variety: 2, x: 0.93, y: 0.54, r: 50, parallax: 0.40, rot: 2.75, vrot: -0.0011, phase: 4.7, alpha: 0.92 },
-
-    // Lower canvas blooms
-    { kind: 'camellia', variety: 1, x: 0.44, y: 0.80, r: 42, parallax: 0.34, rot: 1.15, vrot: 0.0013, phase: 5.2, alpha: 0.88 },
-    { kind: 'rose', variety: 3, x: 0.63, y: 0.84, r: 54, parallax: 0.46, rot: 2.50, vrot: -0.0010, phase: 0.6, alpha: 0.93 },
-    { kind: 'cosmos', variety: 4, x: 0.88, y: 0.83, r: 58, parallax: 0.48, rot: 1.30, vrot: 0.0011, phase: 1.9, alpha: 0.94 },
-    { kind: 'hydrangea', variety: 0, x: 0.74, y: 0.89, r: 27, parallax: 0.28, rot: 2.05, vrot: -0.0015, phase: 2.8, alpha: 0.88 },
+  // Vivid, iconic single-color emblem palette inspired by UK Labour Crimson + botanical poster colors
+  const PALETTE_LIGHT = [
+    '#e4003b', // 0: Official UK Labour Rose Crimson
+    '#f08536', // 1: Warm Marigold / Apricot
+    '#845ef7', // 2: Royal Violet
+    '#f06292', // 3: Damask Blossom Pink
+    '#3382eb', // 4: Cobalt Cornflower Blue
+    '#ebb028', // 5: Tudor Golden Yellow
+    '#1ca892', // 6: Viridian Celadon Teal
+    '#d6336c', // 7: Deep Berry Rose
   ];
 
-  // Clean flat 2D floating petals
-  const petals = Array.from({ length: 20 }, (_, idx) => ({
+  const PALETTE_DARK = [
+    '#ff3366', // 0: Luminous Labour Rose Crimson
+    '#ff9848', // 1: Warm Apricot
+    '#a382ff', // 2: Luminous Violet
+    '#ff7aa8', // 3: Blossom Pink
+    '#5ca2ff', // 4: Cobalt Sky Blue
+    '#f7c344', // 5: Golden Yellow
+    '#34c7af', // 6: Celadon Teal
+    '#f05288', // 7: Berry Rose
+  ];
+
+  let cachedDark = null;
+  let spriteBank = null;
+
+  const getSprites = (dark) => {
+    if (spriteBank && cachedDark === dark) return spriteBank;
+    cachedDark = dark;
+    const colors = dark ? PALETTE_DARK : PALETTE_LIGHT;
+    const kinds = ['labour_rose', 'swirl_rose', 'cosmos', 'floret'];
+    const bank = {};
+    for (const k of kinds) {
+      bank[k] = colors.map((c) => createEmblemSprite(k, c));
+    }
+    bank.colors = colors;
+    spriteBank = bank;
+    return bank;
+  };
+
+  // Curated composition of enlarged flat UK Labour-style Roses, Negative-Space Cosmos & Florets
+  // Note: Labour roses keep gentle tilt angles (-0.38..+0.38 rad) so their iconic cupped poise stays recognizable!
+  const blossoms = [
+    // Upper airy band
+    { kind: 'cosmos', colorIdx: 2, x: 0.11, y: 0.16, r: 40, parallax: 0.25, rot: 0.20, vrot: 0.0010, rock: false, phase: 0.4, alpha: 0.88 },
+    { kind: 'floret', colorIdx: 4, x: 0.26, y: 0.12, r: 24, parallax: 0.20, rot: 0.65, vrot: -0.0014, rock: false, phase: 1.2, alpha: 0.86 },
+    { kind: 'labour_rose', colorIdx: 1, x: 0.42, y: 0.18, r: 48, parallax: 0.32, rot: -0.18, vrot: 0, rock: true, phase: 2.0, alpha: 0.92 },
+    { kind: 'cosmos', colorIdx: 4, x: 0.59, y: 0.13, r: 44, parallax: 0.28, rot: 0.50, vrot: -0.0010, rock: false, phase: 2.8, alpha: 0.90 },
+    { kind: 'swirl_rose', colorIdx: 3, x: 0.77, y: 0.15, r: 46, parallax: 0.34, rot: 0.40, vrot: 0.0009, rock: false, phase: 3.6, alpha: 0.92 },
+    { kind: 'floret', colorIdx: 6, x: 0.91, y: 0.16, r: 26, parallax: 0.24, rot: 0.30, vrot: -0.0015, rock: false, phase: 4.3, alpha: 0.88 },
+
+    // Mid & Right Hero Statement Blossoms (Prominent UK Labour Crimson Rose centerpiece!)
+    { kind: 'cosmos', colorIdx: 5, x: 0.49, y: 0.45, r: 52, parallax: 0.40, rot: 0.35, vrot: 0.0009, rock: false, phase: 0.9, alpha: 0.92 },
+    { kind: 'labour_rose', colorIdx: 0, x: 0.68, y: 0.40, r: 72, parallax: 0.54, rot: -0.12, vrot: 0, rock: true, phase: 1.7, alpha: 0.96 },
+    { kind: 'labour_rose', colorIdx: 2, x: 0.86, y: 0.33, r: 54, parallax: 0.44, rot: 0.20, vrot: 0, rock: true, phase: 2.5, alpha: 0.93 },
+    { kind: 'floret', colorIdx: 1, x: 0.58, y: 0.63, r: 27, parallax: 0.32, rot: 0.20, vrot: -0.0016, rock: false, phase: 3.2, alpha: 0.88 },
+    { kind: 'cosmos', colorIdx: 3, x: 0.78, y: 0.63, r: 66, parallax: 0.52, rot: 1.10, vrot: 0.0009, rock: false, phase: 4.0, alpha: 0.95 },
+    { kind: 'swirl_rose', colorIdx: 4, x: 0.93, y: 0.54, r: 48, parallax: 0.40, rot: 0.85, vrot: -0.0009, rock: false, phase: 4.8, alpha: 0.92 },
+
+    // Lower band
+    { kind: 'swirl_rose', colorIdx: 6, x: 0.44, y: 0.82, r: 42, parallax: 0.34, rot: 0.60, vrot: 0.0010, rock: false, phase: 5.3, alpha: 0.88 },
+    { kind: 'labour_rose', colorIdx: 5, x: 0.63, y: 0.84, r: 56, parallax: 0.46, rot: 0.16, vrot: 0, rock: true, phase: 0.6, alpha: 0.94 },
+    { kind: 'labour_rose', colorIdx: 7, x: 0.88, y: 0.83, r: 60, parallax: 0.48, rot: -0.22, vrot: 0, rock: true, phase: 1.9, alpha: 0.95 },
+    { kind: 'floret', colorIdx: 0, x: 0.75, y: 0.90, r: 25, parallax: 0.28, rot: 1.40, vrot: -0.0014, rock: false, phase: 2.7, alpha: 0.88 },
+  ];
+
+  // Clean flat single-color drifting petals
+  const petals = Array.from({ length: 18 }, (_, idx) => ({
     x: rand(),
     y: rand(),
-    size: 7.5 + rand() * 5.5,
-    vx: 0.00016 + rand() * 0.00026,
-    vy: 0.00020 + rand() * 0.00030,
+    size: 7.5 + rand() * 5,
+    vx: 0.00016 + rand() * 0.00024,
+    vy: 0.00020 + rand() * 0.00028,
     rot: rand() * Math.PI * 2,
-    vrot: (rand() - 0.5) * 0.016,
-    colorIdx: idx % 6,
-    alpha: 0.62 + rand() * 0.24,
+    vrot: (rand() - 0.5) * 0.015,
+    colorIdx: idx % 8,
+    alpha: 0.65 + rand() * 0.22,
   }));
 
-  // Interactive flat burst blossoms ("拂花")
+  // Interactive burst blossoms ("拂花")
   const bursts = [];
 
   let width = 0;
@@ -334,20 +383,20 @@ export function initBackdrop() {
     const originY = clientY ?? height * 0.45;
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2;
-      const spd = 1.0 + Math.random() * 2.6;
-      const isFlower = i % 2 === 0;
+      const spd = 1.0 + Math.random() * 2.5;
+      const isEmblem = i % 2 === 0;
+      const kinds = ['labour_rose', 'cosmos', 'swirl_rose', 'floret'];
       bursts.push({
-        isFlower,
-        kind: i % 4 === 0 ? 'cosmos' : 'hydrangea',
-        variety: i % 5,
+        isEmblem,
+        kind: kinds[i % kinds.length],
+        colorIdx: i % 8,
         x: originX,
         y: originY,
-        vx: Math.cos(ang) * spd + 0.3,
-        vy: Math.sin(ang) * spd - 0.3,
-        size: isFlower ? 15 + Math.random() * 10 : 8 + Math.random() * 5,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.045,
-        colorIdx: i % 6,
+        vx: Math.cos(ang) * spd + 0.28,
+        vy: Math.sin(ang) * spd - 0.28,
+        r: isEmblem ? 18 + Math.random() * 12 : 8 + Math.random() * 5,
+        rot: isEmblem ? (Math.random() - 0.5) * 0.6 : Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * (isEmblem ? 0.02 : 0.045),
         life: 1.0,
       });
     }
@@ -364,8 +413,8 @@ export function initBackdrop() {
 
   const draw = () => {
     const dark = isDarkTheme();
-    const bgHex = dark ? '#121017' : '#faf8f5';
-    const palettes = buildPalettes(dark);
+    const bgHex = dark ? '#111016' : '#faf8f5';
+    const bank = getSprites(dark);
 
     mouseX += (targetX - mouseX) * 0.05;
     mouseY += (targetY - mouseY) * 0.05;
@@ -373,36 +422,39 @@ export function initBackdrop() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
-    // Pure flat matte paper / midnight canvas (no foggy gradients)
     ctx.fillStyle = bgHex;
     ctx.fillRect(0, 0, width, height);
 
     const parallaxX = (mouseX - 0.5) * 28;
     const parallaxY = (mouseY - 0.5) * 20;
-    const scaleFactor = Math.min(1.15, Math.max(0.65, width / 1280));
+    const scaleFactor = Math.min(1.15, Math.max(0.66, width / 1280));
 
-    // 1. Enlarged Flat Multicolor Blossoms
+    // 1. Draw UK Labour-Style Negative-Space Roses, Cosmos & Florets
     for (let i = 0; i < blossoms.length; i++) {
       const b = blossoms[i];
       if (width < 680 && b.x < 0.46 && i % 2 === 1) continue;
 
-      if (!reducedMotion) {
+      let angle = b.rot;
+      if (b.rock) {
+        // Gentle pendulum sway preserving the iconic upright/3/4 cupped poise of the Labour Rose!
+        angle = b.rot + Math.sin(time * 0.65 + b.phase) * 0.09;
+      } else if (!reducedMotion) {
         b.rot += b.vrot;
+        angle = b.rot;
       }
 
-      const floatX = Math.sin(time * 0.48 + b.phase) * 12 * b.parallax;
-      const floatY = Math.cos(time * 0.42 + b.phase * 1.3) * 10 * b.parallax;
-      const scrollShiftY = -scrollProgress * 80 * b.parallax;
+      const floatX = Math.sin(time * 0.46 + b.phase) * 12 * b.parallax;
+      const floatY = Math.cos(time * 0.40 + b.phase * 1.3) * 10 * b.parallax;
+      const scrollShiftY = -scrollProgress * 82 * b.parallax;
 
       let bx = b.x * width + floatX + parallaxX * b.parallax;
       let by = b.y * height + floatY + parallaxY * b.parallax + scrollShiftY;
 
-      const wrapMargin = 90;
+      const wrapMargin = 95;
       const spanH = height + wrapMargin * 2;
       if (by < -wrapMargin) by += spanH;
       if (by > height + wrapMargin) by -= spanH;
 
-      // Gentle planar cursor breeze
       const dx = bx - mouseX * width;
       const dy = by - mouseY * height;
       const dist = Math.hypot(dx, dy);
@@ -412,27 +464,18 @@ export function initBackdrop() {
         by += (dy / dist) * push;
       }
 
-      const radius = b.r * scaleFactor;
+      const drawSize = (b.r * scaleFactor) / 0.45;
+      const sprite = bank[b.kind][b.colorIdx % bank.colors.length];
 
       ctx.save();
-      ctx.globalAlpha = dark ? b.alpha * 0.92 : b.alpha;
+      ctx.globalAlpha = dark ? b.alpha * 0.94 : b.alpha;
       ctx.translate(bx, by);
-      ctx.rotate(b.rot);
-
-      if (b.kind === 'cosmos') {
-        drawFlatCosmos(ctx, radius, palettes.cosmos[b.variety % palettes.cosmos.length]);
-      } else if (b.kind === 'rose') {
-        drawFlatRose(ctx, radius, palettes.rose[b.variety % palettes.rose.length]);
-      } else if (b.kind === 'camellia') {
-        drawFlatCamellia(ctx, radius, palettes.camellia[b.variety % palettes.camellia.length]);
-      } else {
-        drawFlatHydrangea(ctx, radius, palettes.hydrangea[b.variety % palettes.hydrangea.length]);
-      }
-
+      ctx.rotate(angle);
+      ctx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
       ctx.restore();
     }
 
-    // 2. Flat 2D Drifting Petals
+    // 2. Flat Single-Color Drifting Petals
     for (const p of petals) {
       if (!reducedMotion) {
         p.x += p.vx;
@@ -448,11 +491,11 @@ export function initBackdrop() {
       ctx.globalAlpha = dark ? p.alpha * 0.85 : p.alpha;
       ctx.translate(p.x * width, p.y * height);
       ctx.rotate(p.rot);
-      drawFlatPetal(ctx, p.size * scaleFactor, palettes.petals[p.colorIdx]);
+      drawFlatPetal(ctx, p.size * scaleFactor, bank.colors[p.colorIdx]);
       ctx.restore();
     }
 
-    // 3. Interactive Flat Blossom & Petal Shower ("拂花")
+    // 3. Interactive Blossom Shower ("拂花")
     for (let i = bursts.length - 1; i >= 0; i--) {
       const bp = bursts[i];
       bp.x += bp.vx;
@@ -469,14 +512,12 @@ export function initBackdrop() {
       ctx.globalAlpha = Math.min(0.95, bp.life);
       ctx.translate(bp.x, bp.y);
       ctx.rotate(bp.rot);
-      if (bp.isFlower) {
-        if (bp.kind === 'cosmos') {
-          drawFlatCosmos(ctx, bp.size, palettes.cosmos[bp.variety % palettes.cosmos.length]);
-        } else {
-          drawFlatHydrangea(ctx, bp.size * 0.85, palettes.hydrangea[bp.variety % palettes.hydrangea.length]);
-        }
+      if (bp.isEmblem) {
+        const dSize = bp.r / 0.45;
+        const sp = bank[bp.kind][bp.colorIdx % bank.colors.length];
+        ctx.drawImage(sp, -dSize / 2, -dSize / 2, dSize, dSize);
       } else {
-        drawFlatPetal(ctx, bp.size, palettes.petals[bp.colorIdx]);
+        drawFlatPetal(ctx, bp.r, bank.colors[bp.colorIdx]);
       }
       ctx.restore();
     }

@@ -19,6 +19,53 @@
 <body>
   <canvas id="backdrop" aria-hidden="true"></canvas>
 
+  <!-- Reusable SVG Masks for UK Labour-Style Negative-Space Rose & Cosmos Emblems -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <mask id="mask-labour-rose" maskContentUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200">
+        <rect x="-100" y="-100" width="200" height="200" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-linecap="round">
+          <path d="M-46 -82 C-64 -34 -40 14 12 22" stroke-width="12"/>
+          <path d="M50 -76 C68 -24 42 26 -18 36" stroke-width="12"/>
+          <path d="M-96 -6 C-66 42 -14 60 42 48" stroke-width="12.5"/>
+          <path d="M96 12 C68 54 26 70 -16 68" stroke-width="11"/>
+          <path d="M34 -34 C14 -58 -32 -48 -32 -18 C-32 6 16 10 22 -14 C25 -28 0 -34 -10 -20" stroke-width="8.5"/>
+        </g>
+      </mask>
+      <symbol id="emblem-labour-rose" viewBox="-100 -95 200 190">
+        <g mask="url(#mask-labour-rose)" fill="currentColor">
+          <path d="M-48 -44 C-36 -84 34 -86 50 -44 C42 -10 -38 -10 -48 -44 Z"/>
+          <path d="M-18 -64 C-58 -76 -94 -48 -90 -8 C-86 28 -56 54 -14 52 C6 24 4 -32 -18 -64 Z"/>
+          <path d="M16 -60 C58 -70 94 -38 90 4 C86 40 52 62 10 58 C-8 28 -4 -26 16 -60 Z"/>
+          <path d="M-82 -2 C-92 40 -56 82 -4 84 C28 84 48 66 50 42 C18 24 -44 16 -82 -2 Z"/>
+          <path d="M84 6 C88 48 48 88 -12 86 C-44 84 -64 66 -64 46 C-24 36 44 24 84 6 Z"/>
+        </g>
+      </symbol>
+      <symbol id="emblem-cosmos" viewBox="-105 -105 210 210">
+        <g fill="currentColor">
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z"/>
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z" transform="rotate(45)"/>
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z" transform="rotate(90)"/>
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z" transform="rotate(135)"/>
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z" transform="rotate(180)"/>
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z" transform="rotate(225)"/>
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z" transform="rotate(270)"/>
+          <path d="M-5 -28 C-18 -46 -28 -72 -22 -90 Q-14 -97 -8 -89 Q0 -99 8 -89 Q14 -97 22 -90 C28 -72 18 -46 5 -28 Z" transform="rotate(315)"/>
+          <circle r="17"/>
+        </g>
+      </symbol>
+      <symbol id="emblem-floret" viewBox="-100 -100 200 200">
+        <g fill="currentColor">
+          <path d="M-6 -20 C-44 -38 -42 -88 0 -92 C42 -88 44 -38 6 -20 Z"/>
+          <path d="M-6 -20 C-44 -38 -42 -88 0 -92 C42 -88 44 -38 6 -20 Z" transform="rotate(90)"/>
+          <path d="M-6 -20 C-44 -38 -42 -88 0 -92 C42 -88 44 -38 6 -20 Z" transform="rotate(180)"/>
+          <path d="M-6 -20 C-44 -38 -42 -88 0 -92 C42 -88 44 -38 6 -20 Z" transform="rotate(270)"/>
+          <circle r="11"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
   <nav class="station-rail" aria-label="页面分区导航">
     <a class="rail-tick is-active" href="#top" aria-label="Blossom Horizon" title="Blossom Horizon"><span class="rail-bar"></span></a>
     <a class="rail-tick" href="#about" aria-label="About & Flora" title="About & Flora"><span class="rail-bar"></span></a>
@@ -29,21 +76,8 @@
   <header class="topbar">
     <div class="topbar-left">
       <a class="wordmark" href="#top">
-        <!-- Flat solid-filled 8-petal Cosmos icon -->
-        <svg class="wordmark-floret" viewBox="0 0 24 24" aria-hidden="true">
-          <g fill="var(--cosmos)">
-            <ellipse cx="12" cy="5.2" rx="2.4" ry="4.6"/>
-            <ellipse cx="12" cy="18.8" rx="2.4" ry="4.6"/>
-            <ellipse cx="5.2" cy="12" rx="4.6" ry="2.4"/>
-            <ellipse cx="18.8" cy="12" rx="4.6" ry="2.4"/>
-          </g>
-          <g fill="var(--red)" transform="rotate(45 12 12)">
-            <ellipse cx="12" cy="5.2" rx="2.4" ry="4.6"/>
-            <ellipse cx="12" cy="18.8" rx="2.4" ry="4.6"/>
-            <ellipse cx="5.2" cy="12" rx="4.6" ry="2.4"/>
-            <ellipse cx="18.8" cy="12" rx="4.6" ry="2.4"/>
-          </g>
-          <circle cx="12" cy="12" r="3.2" fill="var(--gold)"/>
+        <svg class="wordmark-floret" viewBox="0 0 40 40" aria-hidden="true" style="width:18px;height:18px;color:var(--red)">
+          <use href="#emblem-labour-rose" x="0" y="0" width="40" height="40"/>
         </svg>
         <span>{{name}}</span>
       </a>
@@ -55,18 +89,8 @@
         <a class="nav-link" href="#docs">ARCHIVE</a>
       </nav>
       <button type="button" class="bloom-btn js-bloom" aria-label="拂花：漫散缤纷花朵与花瓣" title="拂花：漫散缤纷花朵与花瓣">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <g fill="currentColor">
-            <ellipse cx="12" cy="5.2" rx="2.2" ry="4.5"/>
-            <ellipse cx="12" cy="18.8" rx="2.2" ry="4.5"/>
-            <ellipse cx="5.2" cy="12" rx="4.5" ry="2.2"/>
-            <ellipse cx="18.8" cy="12" rx="4.5" ry="2.2"/>
-            <ellipse cx="12" cy="5.2" rx="2.2" ry="4.5" transform="rotate(45 12 12)"/>
-            <ellipse cx="12" cy="18.8" rx="2.2" ry="4.5" transform="rotate(45 12 12)"/>
-            <ellipse cx="5.2" cy="12" rx="4.5" ry="2.2" transform="rotate(45 12 12)"/>
-            <ellipse cx="18.8" cy="12" rx="4.5" ry="2.2" transform="rotate(45 12 12)"/>
-          </g>
-          <circle cx="12" cy="12" r="3" fill="var(--gold)"/>
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <use href="#emblem-labour-rose" x="0" y="0" width="40" height="40"/>
         </svg>
       </button>
       <button type="button" class="theme-btn" aria-label="配色：自动（点击切换）" title="配色：自动（点击切换）">
@@ -81,24 +105,16 @@
     <!-- Station 1: Landing Blossom Horizon -->
     <section id="top" class="station-landing" aria-label="Landing">
       <div class="landing-anchor">
-        <!-- Flat solid-color trio of blossoms in card corner -->
-        <svg class="landing-crest" viewBox="0 0 110 60" aria-hidden="true">
-          <g transform="translate(24 32)">
-            <ellipse rx="4.5" ry="15" fill="var(--cosmos)"/>
-            <ellipse rx="4.5" ry="15" transform="rotate(45)" fill="var(--cosmos)"/>
-            <ellipse rx="4.5" ry="15" transform="rotate(90)" fill="var(--cosmos)"/>
-            <ellipse rx="4.5" ry="15" transform="rotate(135)" fill="var(--cosmos)"/>
-            <circle r="4.2" fill="var(--gold)"/>
+        <!-- UK Labour-Style Rose, Cosmos & Floret Emblem Trio -->
+        <svg class="landing-crest" viewBox="0 0 124 54" aria-hidden="true">
+          <g style="color:var(--red)">
+            <use href="#emblem-labour-rose" x="2" y="4" width="44" height="44"/>
           </g>
-          <g transform="translate(60 26)">
-            <circle r="14" fill="var(--red)"/>
-            <circle cx="-2" cy="-1" r="9.5" fill="#b01f40"/>
-            <path d="M-5 -2 A6 6 0 1 1 5 3" fill="none" stroke="#ffdbe3" stroke-width="1.8" stroke-linecap="round"/>
+          <g style="color:var(--apricot)">
+            <use href="#emblem-cosmos" x="50" y="7" width="38" height="38"/>
           </g>
-          <g transform="translate(90 38)">
-            <ellipse rx="4.6" ry="10.5" fill="var(--sky)"/>
-            <ellipse rx="4.6" ry="10.5" transform="rotate(90)" fill="var(--sky)"/>
-            <circle r="2.8" fill="var(--gold)"/>
+          <g style="color:var(--sky)">
+            <use href="#emblem-floret" x="92" y="15" width="26" height="26"/>
           </g>
         </svg>
 
@@ -107,7 +123,7 @@
           <span class="micro">{{kicker}}</span>
         </div>
         <h1 class="landing-title">{{name}}</h1>
-        <p class="floral-motto">Cosmos · Rosa · Camellia <span>· 繁花漫舞的数字标本馆</span></p>
+        <p class="floral-motto">Rosa · Cosmos · Flora <span>· 现代负空间繁花数字档案</span></p>
         <nav class="landing-nav" aria-label="Station links">
           <a href="#about">ABOUT</a>
           <a href="#projects">PROJECTS</a>
@@ -134,7 +150,7 @@
       </div>
     </section>
 
-    <!-- Station 2: About & Enlarged Flat Blossom Plate -->
+    <!-- Station 2: About & Modernist Negative-Space Blossom Plate -->
     <section id="about" class="station" aria-labelledby="about-heading">
       <div class="station-panel">
         <div class="about-grid">
@@ -153,51 +169,31 @@
 
           <div class="about-block">
             <h2 class="sec-heading">FLORA / TELEMETRY</h2>
-            <!-- Enlarged Flat Solid-Color Blossom Plate -->
-            <svg class="herbarium-plate" viewBox="0 0 300 100" aria-label="平面多色花朵图谱：波斯菊、玫瑰、山茶与绣球">
+            <!-- Modernist Negative-Space Emblem Plate -->
+            <svg class="herbarium-plate" viewBox="0 0 300 100" aria-label="负空间现代花朵徽章：英式玫瑰、波斯菊与繁花">
               <line x1="100" y1="8" x2="100" y2="92" stroke="currentColor" opacity="0.12"/>
               <line x1="200" y1="8" x2="200" y2="92" stroke="currentColor" opacity="0.12"/>
 
-              <!-- Blossom I: Flat Cosmos (波斯菊) -->
-              <g transform="translate(50 42)">
-                <ellipse rx="6" ry="23" fill="var(--cosmos)"/>
-                <ellipse rx="6" ry="23" transform="rotate(45)" fill="var(--apricot)"/>
-                <ellipse rx="6" ry="23" transform="rotate(90)" fill="var(--cosmos)"/>
-                <ellipse rx="6" ry="23" transform="rotate(135)" fill="var(--apricot)"/>
-                <circle r="6" fill="var(--gold)"/>
+              <!-- Specimen I: UK Labour-Style Crimson Rose -->
+              <g style="color:var(--red)">
+                <use href="#emblem-labour-rose" x="22" y="10" width="56" height="56"/>
               </g>
-              <text x="50" y="90" text-anchor="middle" font-size="7.5" letter-spacing="1.2" fill="currentColor" opacity="0.68">I · COSMOS 波斯菊</text>
+              <text x="50" y="88" text-anchor="middle" font-size="6.4" letter-spacing="0.8" fill="currentColor" opacity="0.72">I · ROSA 玫瑰</text>
 
-              <!-- Blossom II: Flat Rose (玫瑰) -->
-              <g transform="translate(150 42)">
-                <circle cx="0" cy="-10" r="13" fill="var(--red)"/>
-                <circle cx="10" cy="-3" r="13" fill="var(--red)"/>
-                <circle cx="6" cy="9" r="13" fill="var(--red)"/>
-                <circle cx="-6" cy="9" r="13" fill="var(--red)"/>
-                <circle cx="-10" cy="-3" r="13" fill="var(--red)"/>
-                <circle r="14" fill="#b32042"/>
-                <path d="M-8 -4 A9 9 0 0 1 8 -2 M6 6 A8 8 0 0 1 -7 4" fill="none" stroke="#ffdbe3" stroke-width="2" stroke-linecap="round"/>
-                <circle r="6.5" fill="#8c142f"/>
-                <path d="M-3 -1 A3.5 3.5 0 1 1 3 2" fill="none" stroke="#ffdbe3" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Specimen II: Negative-Space Cosmos -->
+              <g style="color:var(--apricot)">
+                <use href="#emblem-cosmos" x="123" y="11" width="54" height="54"/>
               </g>
-              <text x="150" y="90" text-anchor="middle" font-size="7.5" letter-spacing="1.2" fill="currentColor" opacity="0.68">II · ROSA 玫瑰</text>
+              <text x="150" y="88" text-anchor="middle" font-size="6.4" letter-spacing="0.8" fill="currentColor" opacity="0.72">II · COSMOS 波斯菊</text>
 
-              <!-- Blossom III: Flat Sky Camellia & Lilac Floret (晴空银莲 & 紫绣球) -->
-              <g transform="translate(250 42)">
-                <g transform="translate(-7 -3)">
-                  <ellipse rx="6.5" ry="16" fill="var(--sky)"/>
-                  <ellipse rx="6.5" ry="16" transform="rotate(60)" fill="var(--sky)"/>
-                  <ellipse rx="6.5" ry="16" transform="rotate(120)" fill="var(--sky)"/>
-                  <circle r="4.8" fill="#292654"/>
-                  <circle r="2" fill="var(--gold)"/>
-                </g>
-                <g transform="translate(13 10)">
-                  <ellipse rx="4.5" ry="10.5" fill="var(--lavender)"/>
-                  <ellipse rx="4.5" ry="10.5" transform="rotate(90)" fill="var(--lavender)"/>
-                  <circle r="2.6" fill="var(--gold)"/>
-                </g>
+              <!-- Specimen III: Violet Rose & Cobalt Floret -->
+              <g style="color:var(--lavender)">
+                <use href="#emblem-labour-rose" x="218" y="12" width="44" height="44"/>
               </g>
-              <text x="250" y="90" text-anchor="middle" font-size="7.5" letter-spacing="1.2" fill="currentColor" opacity="0.68">III · AZURE &amp; LILAC 繁花</text>
+              <g style="color:var(--sky)">
+                <use href="#emblem-floret" x="256" y="37" width="28" height="28"/>
+              </g>
+              <text x="250" y="88" text-anchor="middle" font-size="6.4" letter-spacing="0.8" fill="currentColor" opacity="0.72">III · FLORA 繁花</text>
             </svg>
 
             <div class="telemetry-box">
@@ -233,7 +229,7 @@
 
   <footer>
     <span class="micro">© {{year}} {{name_upper}}</span>
-    <span class="micro footer-flora">COSMOS <span class="footer-flora-dot">✿</span> ROSA <span class="footer-flora-dot">✿</span> CAMELLIA</span>
+    <span class="micro footer-flora">ROSA <span class="footer-flora-dot">✿</span> COSMOS <span class="footer-flora-dot">✿</span> MODERNIST ARCHIVE</span>
   </footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-framework flat botanical static site builder.
+"""Zero-framework modernist rose & blossom static site builder.
 
 Reads:
   - config/site.json
@@ -46,18 +46,11 @@ POSTS_DIR = ROOT / "content" / "posts"
 SCHEMATICS = {
     "rose_pipeline": (
         '<svg class="exhibit-schematic" viewBox="0 0 220 68" aria-hidden="true" fill="none">'
-        '<line x1="12" y1="34" x2="208" y2="34" stroke="currentColor" stroke-width="1" opacity="0.2"/>'
+        '<line x1="12" y1="34" x2="208" y2="34" stroke="currentColor" stroke-width="1" opacity="0.22"/>'
         '<rect x="16" y="21" width="38" height="26" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
         '<rect x="166" y="21" width="38" height="26" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
-        '<g transform="translate(110 34)">'
-        '<circle cx="0" cy="-10" r="13" fill="var(--red)"/>'
-        '<circle cx="10" cy="-3" r="13" fill="var(--red)"/>'
-        '<circle cx="6" cy="9" r="13" fill="var(--red)"/>'
-        '<circle cx="-6" cy="9" r="13" fill="var(--red)"/>'
-        '<circle cx="-10" cy="-3" r="13" fill="var(--red)"/>'
-        '<circle r="14" fill="#b32042"/>'
-        '<path d="M-8 -3 A8.5 8.5 0 0 1 8 -2 M6 6 A8 8 0 0 1 -6 4" stroke="#ffdbe3" stroke-width="2" stroke-linecap="round"/>'
-        '<circle r="5.5" fill="#8c142f"/>'
+        '<g style="color:var(--red)">'
+        '<use href="#emblem-labour-rose" x="83" y="7" width="54" height="54"/>'
         "</g>"
         "</svg>"
     ),
@@ -71,33 +64,24 @@ SCHEMATICS = {
         '<circle cx="28" cy="54" r="4.5" fill="var(--lavender)"/>'
         '<circle cx="192" cy="14" r="4.5" fill="var(--apricot)"/>'
         '<circle cx="192" cy="54" r="4.5" fill="var(--red)"/>'
-        '<g transform="translate(110 34)">'
-        '<ellipse rx="5.5" ry="22" fill="var(--cosmos)"/>'
-        '<ellipse rx="5.5" ry="22" transform="rotate(45)" fill="var(--apricot)"/>'
-        '<ellipse rx="5.5" ry="22" transform="rotate(90)" fill="var(--lavender)"/>'
-        '<ellipse rx="5.5" ry="22" transform="rotate(135)" fill="var(--cosmos)"/>'
-        '<circle r="5.5" fill="var(--gold)"/>'
+        '<g style="color:var(--apricot)">'
+        '<use href="#emblem-cosmos" x="84" y="8" width="52" height="52"/>'
         "</g>"
         "</svg>"
     ),
     "herbarium_matrix": (
         '<svg class="exhibit-schematic" viewBox="0 0 220 68" aria-hidden="true" fill="none">'
-        '<g transform="translate(36 34)">'
-        '<ellipse rx="5.5" ry="15" fill="var(--sky)"/>'
-        '<ellipse rx="5.5" ry="15" transform="rotate(90)" fill="var(--sky)"/>'
-        '<circle r="3.8" fill="var(--gold)"/>'
+        '<g style="color:var(--sky)">'
+        '<use href="#emblem-floret" x="18" y="16" width="36" height="36"/>'
         "</g>"
-        '<text x="68" y="38" font-size="12" fill="currentColor" opacity="0.5">→</text>'
-        '<g transform="translate(102 34)">'
-        '<ellipse rx="5" ry="18" fill="var(--red)"/>'
-        '<ellipse rx="5" ry="18" transform="rotate(60)" fill="var(--apricot)"/>'
-        '<ellipse rx="5" ry="18" transform="rotate(120)" fill="var(--lavender)"/>'
-        '<circle r="4.6" fill="var(--gold)"/>'
+        '<text x="66" y="38" font-size="12" fill="currentColor" opacity="0.5">→</text>'
+        '<g style="color:var(--lavender)">'
+        '<use href="#emblem-labour-rose" x="82" y="12" width="44" height="44"/>'
         "</g>"
-        '<text x="130" y="38" font-size="12" fill="currentColor" opacity="0.5">→</text>'
-        '<rect x="148" y="18" width="56" height="32" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
-        '<line x1="156" y1="28" x2="190" y2="28" stroke="var(--red)" stroke-width="2"/>'
-        '<line x1="156" y1="38" x2="196" y2="38" stroke="var(--lavender)" stroke-width="2"/>'
+        '<text x="134" y="38" font-size="12" fill="currentColor" opacity="0.5">→</text>'
+        '<rect x="150" y="18" width="54" height="32" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
+        '<line x1="158" y1="28" x2="190" y2="28" stroke="var(--red)" stroke-width="2"/>'
+        '<line x1="158" y1="38" x2="196" y2="38" stroke="var(--lavender)" stroke-width="2"/>'
         "</svg>"
     ),
 }

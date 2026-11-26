@@ -1,25 +1,25 @@
-/* Design Tokens — Flat Botanical Graphic + Editorial Minimalism */
+/* Design Tokens — Modernist Negative-Space Rose & Blossom Graphic Style */
 :root {
   --bg: #faf8f5;
   --surface: rgba(250, 248, 245, 0.94);
   --surface-solid: #ffffff;
   --plate: #f3efe9;
-  --ink: #1f1a1e;
-  --ink-muted: #6e646b;
-  --ink-faint: #bdb4ba;
+  --ink: #1d181b;
+  --ink-muted: #6c6268;
+  --ink-faint: #bcb3b8;
   --rule: #e4dce0;
-  --rule-strong: #c92a4e;
+  --rule-strong: #e4003b;
 
-  --red: #d43256;          /* Flat Crimson Rose */
-  --cosmos: #ee749c;       /* Flat Pink Cosmos */
-  --apricot: #f09748;      /* Flat Apricot Cosmos */
-  --lavender: #9b78de;     /* Flat Lilac & Mauve Rose */
-  --sky: #5f9be6;          /* Flat Cornflower & Hydrangea */
-  --mint: #5ebaa5;         /* Flat Celadon Accent */
-  --gold: #efb638;         /* Flat Marigold Center */
-  --cosmos-soft: #fbeaf0;
+  --red: #e4003b;          /* Classic UK Labour Rose Crimson */
+  --cosmos: #f06292;       /* Flat Blossom Pink */
+  --apricot: #f08536;      /* Flat Marigold Apricot */
+  --gold: #ebb028;         /* Flat Sunburst Yellow */
+  --lavender: #845ef7;     /* Flat Violet */
+  --sky: #3382eb;          /* Flat Cobalt Azure */
+  --mint: #1ca892;         /* Flat Viridian Teal */
+  --cosmos-soft: #fdecef;
 
-  --tint: #f5f0f2;
+  --tint: #f5f0f1;
 
   --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -30,49 +30,49 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #121017;
-  --surface: rgba(22, 19, 29, 0.94);
-  --surface-solid: #1a1623;
-  --plate: #1d1927;
-  --ink: #f3eef5;
-  --ink-muted: #a49aa8;
+  --bg: #111016;
+  --surface: rgba(21, 19, 28, 0.94);
+  --surface-solid: #191622;
+  --plate: #1c1926;
+  --ink: #f4eff6;
+  --ink-muted: #a399a8;
   --ink-faint: #524a58;
   --rule: #2d2738;
-  --rule-strong: #f0567a;
+  --rule-strong: #ff3864;
 
-  --red: #f0567a;
-  --cosmos: #f68cb2;
-  --apricot: #f5a95b;
-  --lavender: #b894f2;
-  --sky: #78aef5;
-  --mint: #6ecab5;
-  --gold: #f5c24c;
-  --cosmos-soft: #2a1d29;
+  --red: #ff3864;
+  --cosmos: #f77ea8;
+  --apricot: #f79a4f;
+  --gold: #f5c242;
+  --lavender: #a182ff;
+  --sky: #5ca0ff;
+  --mint: #38bfa8;
+  --cosmos-soft: #2b1a24;
 
-  --tint: #1e1928;
+  --tint: #1d1927;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #121017;
-    --surface: rgba(22, 19, 29, 0.94);
-    --surface-solid: #1a1623;
-    --plate: #1d1927;
-    --ink: #f3eef5;
-    --ink-muted: #a49aa8;
+    --bg: #111016;
+    --surface: rgba(21, 19, 28, 0.94);
+    --surface-solid: #191622;
+    --plate: #1c1926;
+    --ink: #f4eff6;
+    --ink-muted: #a399a8;
     --ink-faint: #524a58;
     --rule: #2d2738;
-    --rule-strong: #f0567a;
+    --rule-strong: #ff3864;
 
-    --red: #f0567a;
-    --cosmos: #f68cb2;
-    --apricot: #f5a95b;
-    --lavender: #b894f2;
-    --sky: #78aef5;
-    --mint: #6ecab5;
-    --gold: #f5c24c;
-    --cosmos-soft: #2a1d29;
+    --red: #ff3864;
+    --cosmos: #f77ea8;
+    --apricot: #f79a4f;
+    --gold: #f5c242;
+    --lavender: #a182ff;
+    --sky: #5ca0ff;
+    --mint: #38bfa8;
+    --cosmos-soft: #2b1a24;
 
-    --tint: #1e1928;
+    --tint: #1d1927;
   }
 }
