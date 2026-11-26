@@ -29,16 +29,21 @@
   <header class="topbar">
     <div class="topbar-left">
       <a class="wordmark" href="#top">
-        <svg class="wordmark-floret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
-          <circle cx="12" cy="12" r="2.2" fill="var(--gold)" stroke="none"/>
-          <ellipse cx="12" cy="5.5" rx="2.1" ry="4.2" stroke="var(--cosmos)"/>
-          <ellipse cx="12" cy="18.5" rx="2.1" ry="4.2" stroke="var(--cosmos)"/>
-          <ellipse cx="5.5" cy="12" rx="4.2" ry="2.1" stroke="var(--apricot)"/>
-          <ellipse cx="18.5" cy="12" rx="4.2" ry="2.1" stroke="var(--apricot)"/>
-          <ellipse cx="12" cy="5.5" rx="2.1" ry="4.2" transform="rotate(45 12 12)" stroke="var(--lavender)"/>
-          <ellipse cx="12" cy="18.5" rx="2.1" ry="4.2" transform="rotate(45 12 12)" stroke="var(--lavender)"/>
-          <ellipse cx="5.5" cy="12" rx="4.2" ry="2.1" transform="rotate(45 12 12)" stroke="var(--red)"/>
-          <ellipse cx="18.5" cy="12" rx="4.2" ry="2.1" transform="rotate(45 12 12)" stroke="var(--red)"/>
+        <!-- Flat solid-filled 8-petal Cosmos icon -->
+        <svg class="wordmark-floret" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="var(--cosmos)">
+            <ellipse cx="12" cy="5.2" rx="2.4" ry="4.6"/>
+            <ellipse cx="12" cy="18.8" rx="2.4" ry="4.6"/>
+            <ellipse cx="5.2" cy="12" rx="4.6" ry="2.4"/>
+            <ellipse cx="18.8" cy="12" rx="4.6" ry="2.4"/>
+          </g>
+          <g fill="var(--red)" transform="rotate(45 12 12)">
+            <ellipse cx="12" cy="5.2" rx="2.4" ry="4.6"/>
+            <ellipse cx="12" cy="18.8" rx="2.4" ry="4.6"/>
+            <ellipse cx="5.2" cy="12" rx="4.6" ry="2.4"/>
+            <ellipse cx="18.8" cy="12" rx="4.6" ry="2.4"/>
+          </g>
+          <circle cx="12" cy="12" r="3.2" fill="var(--gold)"/>
         </svg>
         <span>{{name}}</span>
       </a>
@@ -50,10 +55,18 @@
         <a class="nav-link" href="#docs">ARCHIVE</a>
       </nav>
       <button type="button" class="bloom-btn js-bloom" aria-label="拂花：漫散缤纷花朵与花瓣" title="拂花：漫散缤纷花朵与花瓣">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="12" cy="12" r="2.1" fill="var(--gold)" stroke="none"/>
-          <path d="M12 3.2c1.4 2.1 1.4 4.8 0 6.6-1.4-1.8-1.4-4.5 0-6.6zM12 14.2c1.4 1.8 1.4 4.5 0 6.6-1.4-2.1-1.4-4.8 0-6.6zM3.2 12c2.1-1.4 4.8-1.4 6.6 0-1.8 1.4-4.5 1.4-6.6 0zM14.2 12c1.8-1.4 4.5-1.4 6.6 0-2.1 1.4-4.8 1.4-6.6 0z"/>
-          <path d="M5.8 5.8c2.4.5 4.3 2.4 4.7 4.7-2.3-.4-4.2-2.3-4.7-4.7zM13.5 13.5c2.3.4 4.2 2.3 4.7 4.7-2.4-.5-4.3-2.4-4.7-4.7zM18.2 5.8c-.5 2.4-2.4 4.3-4.7 4.7.4-2.3 2.3-4.2 4.7-4.7zM10.5 13.5c-.4 2.3-2.3 4.2-4.7 4.7.5-2.4 2.4-4.3 4.7-4.7z"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <g fill="currentColor">
+            <ellipse cx="12" cy="5.2" rx="2.2" ry="4.5"/>
+            <ellipse cx="12" cy="18.8" rx="2.2" ry="4.5"/>
+            <ellipse cx="5.2" cy="12" rx="4.5" ry="2.2"/>
+            <ellipse cx="18.8" cy="12" rx="4.5" ry="2.2"/>
+            <ellipse cx="12" cy="5.2" rx="2.2" ry="4.5" transform="rotate(45 12 12)"/>
+            <ellipse cx="12" cy="18.8" rx="2.2" ry="4.5" transform="rotate(45 12 12)"/>
+            <ellipse cx="5.2" cy="12" rx="4.5" ry="2.2" transform="rotate(45 12 12)"/>
+            <ellipse cx="18.8" cy="12" rx="4.5" ry="2.2" transform="rotate(45 12 12)"/>
+          </g>
+          <circle cx="12" cy="12" r="3" fill="var(--gold)"/>
         </svg>
       </button>
       <button type="button" class="theme-btn" aria-label="配色：自动（点击切换）" title="配色：自动（点击切换）">
@@ -68,24 +81,24 @@
     <!-- Station 1: Landing Blossom Horizon -->
     <section id="top" class="station-landing" aria-label="Landing">
       <div class="landing-anchor">
-        <!-- Stemless floating trio of Cosmos, Rose & Hydrangea blossoms -->
-        <svg class="landing-crest" viewBox="0 0 140 110" aria-hidden="true" fill="none">
-          <g transform="translate(46 44)">
-            <ellipse rx="5" ry="17" stroke="var(--cosmos)" stroke-width="1"/>
-            <ellipse rx="5" ry="17" transform="rotate(45)" stroke="var(--apricot)" stroke-width="1"/>
-            <ellipse rx="5" ry="17" transform="rotate(90)" stroke="var(--cosmos)" stroke-width="1"/>
-            <ellipse rx="5" ry="17" transform="rotate(135)" stroke="var(--lavender)" stroke-width="1"/>
-            <circle r="3.8" fill="var(--gold)"/>
+        <!-- Flat solid-color trio of blossoms in card corner -->
+        <svg class="landing-crest" viewBox="0 0 110 60" aria-hidden="true">
+          <g transform="translate(24 32)">
+            <ellipse rx="4.5" ry="15" fill="var(--cosmos)"/>
+            <ellipse rx="4.5" ry="15" transform="rotate(45)" fill="var(--cosmos)"/>
+            <ellipse rx="4.5" ry="15" transform="rotate(90)" fill="var(--cosmos)"/>
+            <ellipse rx="4.5" ry="15" transform="rotate(135)" fill="var(--cosmos)"/>
+            <circle r="4.2" fill="var(--gold)"/>
           </g>
-          <g transform="translate(88 34)">
-            <circle r="13" stroke="var(--red)" stroke-width="0.95"/>
-            <path d="M0 -9 C6 -9, 10 -3, 8 3 C6 8, -3 9, -7 4 C-10 -1, -6 -8, 0 -9 Z" stroke="var(--red)" stroke-width="0.9"/>
-            <circle r="2.6" fill="var(--red)"/>
+          <g transform="translate(60 26)">
+            <circle r="14" fill="var(--red)"/>
+            <circle cx="-2" cy="-1" r="9.5" fill="#b01f40"/>
+            <path d="M-5 -2 A6 6 0 1 1 5 3" fill="none" stroke="#ffdbe3" stroke-width="1.8" stroke-linecap="round"/>
           </g>
-          <g transform="translate(72 72)">
-            <ellipse rx="4" ry="9.5" stroke="var(--sky)" stroke-width="0.95"/>
-            <ellipse rx="4" ry="9.5" transform="rotate(90)" stroke="var(--sky)" stroke-width="0.95"/>
-            <circle r="2.2" fill="var(--gold)"/>
+          <g transform="translate(90 38)">
+            <ellipse rx="4.6" ry="10.5" fill="var(--sky)"/>
+            <ellipse rx="4.6" ry="10.5" transform="rotate(90)" fill="var(--sky)"/>
+            <circle r="2.8" fill="var(--gold)"/>
           </g>
         </svg>
 
@@ -121,18 +134,9 @@
       </div>
     </section>
 
-    <!-- Station 2: About & Stemless Blossom Plate -->
+    <!-- Station 2: About & Enlarged Flat Blossom Plate -->
     <section id="about" class="station" aria-labelledby="about-heading">
       <div class="station-panel">
-        <svg class="panel-corner-flora" viewBox="0 0 120 120" aria-hidden="true" fill="none">
-          <g transform="translate(76 74)" stroke="var(--lavender)" stroke-width="1">
-            <circle r="26" stroke-dasharray="2 3" opacity="0.5"/>
-            <path d="M0 -20 C12 -20, 20 -10, 18 2 C16 14, 4 20, -8 18 C-18 16, -22 4, -18 -8 C-14 -16, -6 -20, 0 -20 Z"/>
-            <path d="M0 -13 C8 -13, 13 -6, 11 2 C9 10, 1 13, -6 11 C-12 9, -14 1, -10 -6 C-7 -11, -3 -13, 0 -13 Z"/>
-            <path d="M-4 -5 C3 -7, 7 -2, 5 4 C3 8, -3 8, -6 3 C-8 -1, -6 -4, -4 -5 Z" fill="var(--lavender)" fill-opacity="0.28"/>
-          </g>
-        </svg>
-
         <div class="about-grid">
           <div class="about-columns">
             <div class="about-block">
@@ -149,45 +153,51 @@
 
           <div class="about-block">
             <h2 class="sec-heading">FLORA / TELEMETRY</h2>
-            <!-- Top-View Stemless Multicolor Blossom Plate (Zero stems/leaves) -->
-            <svg class="herbarium-plate" viewBox="0 0 300 92" aria-label="多色花朵图谱：波斯菊、玫瑰、银莲与绣球">
-              <line x1="100" y1="8" x2="100" y2="84" stroke="currentColor" opacity="0.12"/>
-              <line x1="200" y1="8" x2="200" y2="84" stroke="currentColor" opacity="0.12"/>
+            <!-- Enlarged Flat Solid-Color Blossom Plate -->
+            <svg class="herbarium-plate" viewBox="0 0 300 100" aria-label="平面多色花朵图谱：波斯菊、玫瑰、山茶与绣球">
+              <line x1="100" y1="8" x2="100" y2="92" stroke="currentColor" opacity="0.12"/>
+              <line x1="200" y1="8" x2="200" y2="92" stroke="currentColor" opacity="0.12"/>
 
-              <!-- Blossom I: Cosmos (波斯菊 — 樱粉与暖杏双色花瓣) -->
-              <g transform="translate(50 40)">
-                <ellipse rx="4.2" ry="17" fill="var(--cosmos)" fill-opacity="0.24" stroke="var(--cosmos)" stroke-width="1"/>
-                <ellipse rx="4.2" ry="17" transform="rotate(45)" fill="var(--apricot)" fill-opacity="0.22" stroke="var(--apricot)" stroke-width="1"/>
-                <ellipse rx="4.2" ry="17" transform="rotate(90)" fill="var(--cosmos)" fill-opacity="0.24" stroke="var(--cosmos)" stroke-width="1"/>
-                <ellipse rx="4.2" ry="17" transform="rotate(135)" fill="var(--apricot)" fill-opacity="0.22" stroke="var(--apricot)" stroke-width="1"/>
-                <circle r="4.2" fill="var(--gold)"/>
+              <!-- Blossom I: Flat Cosmos (波斯菊) -->
+              <g transform="translate(50 42)">
+                <ellipse rx="6" ry="23" fill="var(--cosmos)"/>
+                <ellipse rx="6" ry="23" transform="rotate(45)" fill="var(--apricot)"/>
+                <ellipse rx="6" ry="23" transform="rotate(90)" fill="var(--cosmos)"/>
+                <ellipse rx="6" ry="23" transform="rotate(135)" fill="var(--apricot)"/>
+                <circle r="6" fill="var(--gold)"/>
               </g>
-              <text x="50" y="83" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor" opacity="0.60">I · COSMOS 波斯菊</text>
+              <text x="50" y="90" text-anchor="middle" font-size="7.5" letter-spacing="1.2" fill="currentColor" opacity="0.68">I · COSMOS 波斯菊</text>
 
-              <!-- Blossom II: Rosa (玫瑰 — 绯红与紫罗兰层叠花冠) -->
-              <g transform="translate(150 40)">
-                <circle r="16.5" fill="var(--red)" fill-opacity="0.14" stroke="var(--red)" stroke-width="1"/>
-                <path d="M0 -13.5 C9.5 -13.5, 14.5 -5, 11 4.5 C7.5 12, -5 14, -11 7 C-15.5 0, -11 -11, 0 -13.5 Z" fill="var(--lavender)" fill-opacity="0.20" stroke="var(--red)" stroke-width="0.95"/>
-                <path d="M1 -8 C6.5 -8, 9 -2.5, 6.5 3 C4 7.5, -3.5 8.5, -6.5 3.5 C-9 -1, -5.5 -7, 1 -8 Z" fill="var(--red)" fill-opacity="0.35" stroke="var(--red)" stroke-width="0.9"/>
-                <circle r="3" fill="var(--red)"/>
+              <!-- Blossom II: Flat Rose (玫瑰) -->
+              <g transform="translate(150 42)">
+                <circle cx="0" cy="-10" r="13" fill="var(--red)"/>
+                <circle cx="10" cy="-3" r="13" fill="var(--red)"/>
+                <circle cx="6" cy="9" r="13" fill="var(--red)"/>
+                <circle cx="-6" cy="9" r="13" fill="var(--red)"/>
+                <circle cx="-10" cy="-3" r="13" fill="var(--red)"/>
+                <circle r="14" fill="#b32042"/>
+                <path d="M-8 -4 A9 9 0 0 1 8 -2 M6 6 A8 8 0 0 1 -7 4" fill="none" stroke="#ffdbe3" stroke-width="2" stroke-linecap="round"/>
+                <circle r="6.5" fill="#8c142f"/>
+                <path d="M-3 -1 A3.5 3.5 0 1 1 3 2" fill="none" stroke="#ffdbe3" stroke-width="1.6" stroke-linecap="round"/>
               </g>
-              <text x="150" y="83" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor" opacity="0.60">II · ROSA 玫瑰</text>
+              <text x="150" y="90" text-anchor="middle" font-size="7.5" letter-spacing="1.2" fill="currentColor" opacity="0.68">II · ROSA 玫瑰</text>
 
-              <!-- Blossom III: Anemone & Hydrangea (晴空蓝与雾紫纯花朵簇) -->
-              <g transform="translate(250 40)">
-                <g transform="translate(-8 -4)">
-                  <ellipse rx="4.5" ry="11" fill="var(--sky)" fill-opacity="0.24" stroke="var(--sky)" stroke-width="0.95"/>
-                  <ellipse rx="4.5" ry="11" transform="rotate(60)" fill="var(--sky)" fill-opacity="0.24" stroke="var(--sky)" stroke-width="0.95"/>
-                  <ellipse rx="4.5" ry="11" transform="rotate(120)" fill="var(--sky)" fill-opacity="0.24" stroke="var(--sky)" stroke-width="0.95"/>
-                  <circle r="2.6" fill="var(--lavender)"/>
+              <!-- Blossom III: Flat Sky Camellia & Lilac Floret (晴空银莲 & 紫绣球) -->
+              <g transform="translate(250 42)">
+                <g transform="translate(-7 -3)">
+                  <ellipse rx="6.5" ry="16" fill="var(--sky)"/>
+                  <ellipse rx="6.5" ry="16" transform="rotate(60)" fill="var(--sky)"/>
+                  <ellipse rx="6.5" ry="16" transform="rotate(120)" fill="var(--sky)"/>
+                  <circle r="4.8" fill="#292654"/>
+                  <circle r="2" fill="var(--gold)"/>
                 </g>
-                <g transform="translate(11 7)">
-                  <ellipse rx="3.8" ry="8.5" fill="var(--lavender)" fill-opacity="0.26" stroke="var(--lavender)" stroke-width="0.9"/>
-                  <ellipse rx="3.8" ry="8.5" transform="rotate(90)" fill="var(--lavender)" fill-opacity="0.26" stroke="var(--lavender)" stroke-width="0.9"/>
-                  <circle r="2.1" fill="var(--gold)"/>
+                <g transform="translate(13 10)">
+                  <ellipse rx="4.5" ry="10.5" fill="var(--lavender)"/>
+                  <ellipse rx="4.5" ry="10.5" transform="rotate(90)" fill="var(--lavender)"/>
+                  <circle r="2.6" fill="var(--gold)"/>
                 </g>
               </g>
-              <text x="250" y="83" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor" opacity="0.60">III · AZURE &amp; LILAC 繁花</text>
+              <text x="250" y="90" text-anchor="middle" font-size="7.5" letter-spacing="1.2" fill="currentColor" opacity="0.68">III · AZURE &amp; LILAC 繁花</text>
             </svg>
 
             <div class="telemetry-box">

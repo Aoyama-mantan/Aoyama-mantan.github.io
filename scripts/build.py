@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-framework botanical static site builder.
+"""Zero-framework flat botanical static site builder.
 
 Reads:
   - config/site.json
@@ -45,56 +45,59 @@ POSTS_DIR = ROOT / "content" / "posts"
 
 SCHEMATICS = {
     "rose_pipeline": (
-        '<svg class="exhibit-schematic" viewBox="0 0 220 56" aria-hidden="true" fill="none">'
-        '<line x1="8" y1="28" x2="212" y2="28" stroke="currentColor" stroke-width="0.75" opacity="0.24"/>'
-        '<rect x="16" y="16" width="38" height="24" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
-        '<rect x="166" y="16" width="38" height="24" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
-        '<g transform="translate(110 28)">'
-        '<circle r="19" stroke="var(--apricot)" stroke-width="0.75" stroke-dasharray="2 2.5" opacity="0.75"/>'
-        '<path d="M0 -14 C9 -14, 15 -5, 12 5 C9 13, -4 15, -11 8 C-16 1, -11 -12, 0 -14 Z" fill="var(--red)" fill-opacity="0.18" stroke="var(--red)" stroke-width="1"/>'
-        '<path d="M1 -8 C6 -8, 9 -2, 6 3.5 C4 8, -4 8.5, -7 3.5 C-9 -1, -5 -7.5, 1 -8 Z" fill="var(--lavender)" fill-opacity="0.28" stroke="var(--red)" stroke-width="0.95"/>'
-        '<circle r="2.8" fill="var(--red)"/>'
+        '<svg class="exhibit-schematic" viewBox="0 0 220 68" aria-hidden="true" fill="none">'
+        '<line x1="12" y1="34" x2="208" y2="34" stroke="currentColor" stroke-width="1" opacity="0.2"/>'
+        '<rect x="16" y="21" width="38" height="26" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
+        '<rect x="166" y="21" width="38" height="26" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
+        '<g transform="translate(110 34)">'
+        '<circle cx="0" cy="-10" r="13" fill="var(--red)"/>'
+        '<circle cx="10" cy="-3" r="13" fill="var(--red)"/>'
+        '<circle cx="6" cy="9" r="13" fill="var(--red)"/>'
+        '<circle cx="-6" cy="9" r="13" fill="var(--red)"/>'
+        '<circle cx="-10" cy="-3" r="13" fill="var(--red)"/>'
+        '<circle r="14" fill="#b32042"/>'
+        '<path d="M-8 -3 A8.5 8.5 0 0 1 8 -2 M6 6 A8 8 0 0 1 -6 4" stroke="#ffdbe3" stroke-width="2" stroke-linecap="round"/>'
+        '<circle r="5.5" fill="#8c142f"/>'
         "</g>"
         "</svg>"
     ),
     "cosmos_graph": (
-        '<svg class="exhibit-schematic" viewBox="0 0 220 56" aria-hidden="true" fill="none">'
-        '<line x1="26" y1="12" x2="110" y2="28" stroke="var(--sky)" stroke-width="0.85" opacity="0.55"/>'
-        '<line x1="26" y1="44" x2="110" y2="28" stroke="var(--lavender)" stroke-width="0.85" opacity="0.55"/>'
-        '<line x1="110" y1="28" x2="194" y2="14" stroke="var(--apricot)" stroke-width="0.9" opacity="0.72"/>'
-        '<line x1="110" y1="28" x2="194" y2="42" stroke="var(--red)" stroke-width="0.9" opacity="0.72"/>'
-        '<circle cx="26" cy="12" r="2.8" fill="var(--sky)"/>'
-        '<circle cx="26" cy="44" r="2.8" fill="var(--lavender)"/>'
-        '<circle cx="194" cy="14" r="2.8" fill="var(--apricot)"/>'
-        '<circle cx="194" cy="42" r="2.8" fill="var(--red)"/>'
-        '<g transform="translate(110 28)">'
-        '<ellipse rx="3.5" ry="14.5" fill="var(--cosmos)" fill-opacity="0.22" stroke="var(--cosmos)" stroke-width="0.95"/>'
-        '<ellipse rx="3.5" ry="14.5" transform="rotate(45)" fill="var(--apricot)" fill-opacity="0.20" stroke="var(--apricot)" stroke-width="0.95"/>'
-        '<ellipse rx="3.5" ry="14.5" transform="rotate(90)" fill="var(--lavender)" fill-opacity="0.22" stroke="var(--lavender)" stroke-width="0.95"/>'
-        '<ellipse rx="3.5" ry="14.5" transform="rotate(135)" fill="var(--cosmos)" fill-opacity="0.22" stroke="var(--cosmos)" stroke-width="0.95"/>'
-        '<circle r="3.4" fill="var(--gold)"/>'
+        '<svg class="exhibit-schematic" viewBox="0 0 220 68" aria-hidden="true" fill="none">'
+        '<line x1="28" y1="14" x2="110" y2="34" stroke="var(--sky)" stroke-width="1.3"/>'
+        '<line x1="28" y1="54" x2="110" y2="34" stroke="var(--lavender)" stroke-width="1.3"/>'
+        '<line x1="110" y1="34" x2="192" y2="14" stroke="var(--apricot)" stroke-width="1.3"/>'
+        '<line x1="110" y1="34" x2="192" y2="54" stroke="var(--red)" stroke-width="1.3"/>'
+        '<circle cx="28" cy="14" r="4.5" fill="var(--sky)"/>'
+        '<circle cx="28" cy="54" r="4.5" fill="var(--lavender)"/>'
+        '<circle cx="192" cy="14" r="4.5" fill="var(--apricot)"/>'
+        '<circle cx="192" cy="54" r="4.5" fill="var(--red)"/>'
+        '<g transform="translate(110 34)">'
+        '<ellipse rx="5.5" ry="22" fill="var(--cosmos)"/>'
+        '<ellipse rx="5.5" ry="22" transform="rotate(45)" fill="var(--apricot)"/>'
+        '<ellipse rx="5.5" ry="22" transform="rotate(90)" fill="var(--lavender)"/>'
+        '<ellipse rx="5.5" ry="22" transform="rotate(135)" fill="var(--cosmos)"/>'
+        '<circle r="5.5" fill="var(--gold)"/>'
         "</g>"
         "</svg>"
     ),
     "herbarium_matrix": (
-        '<svg class="exhibit-schematic" viewBox="0 0 220 56" aria-hidden="true" fill="none">'
-        '<rect x="18" y="10" width="34" height="36" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
-        '<g transform="translate(35 28)">'
-        '<ellipse rx="3" ry="7.5" fill="var(--sky)" fill-opacity="0.28" stroke="var(--sky)" stroke-width="0.9"/>'
-        '<ellipse rx="3" ry="7.5" transform="rotate(90)" fill="var(--sky)" fill-opacity="0.28" stroke="var(--sky)" stroke-width="0.9"/>'
-        '<circle r="1.9" fill="var(--gold)"/>'
+        '<svg class="exhibit-schematic" viewBox="0 0 220 68" aria-hidden="true" fill="none">'
+        '<g transform="translate(36 34)">'
+        '<ellipse rx="5.5" ry="15" fill="var(--sky)"/>'
+        '<ellipse rx="5.5" ry="15" transform="rotate(90)" fill="var(--sky)"/>'
+        '<circle r="3.8" fill="var(--gold)"/>'
         "</g>"
-        '<text x="66" y="32" font-size="11" fill="currentColor" opacity="0.45">→</text>'
-        '<g transform="translate(98 28)">'
-        '<ellipse rx="2.8" ry="11" stroke="var(--red)" stroke-width="0.9"/>'
-        '<ellipse rx="2.8" ry="11" transform="rotate(60)" stroke="var(--apricot)" stroke-width="0.9"/>'
-        '<ellipse rx="2.8" ry="11" transform="rotate(120)" stroke="var(--lavender)" stroke-width="0.9"/>'
-        '<circle r="2.4" fill="var(--gold)"/>'
+        '<text x="68" y="38" font-size="12" fill="currentColor" opacity="0.5">→</text>'
+        '<g transform="translate(102 34)">'
+        '<ellipse rx="5" ry="18" fill="var(--red)"/>'
+        '<ellipse rx="5" ry="18" transform="rotate(60)" fill="var(--apricot)"/>'
+        '<ellipse rx="5" ry="18" transform="rotate(120)" fill="var(--lavender)"/>'
+        '<circle r="4.6" fill="var(--gold)"/>'
         "</g>"
-        '<text x="122" y="32" font-size="11" fill="currentColor" opacity="0.45">→</text>'
-        '<rect x="140" y="14" width="62" height="28" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
-        '<line x1="148" y1="23" x2="188" y2="23" stroke="var(--red)" stroke-width="1" opacity="0.75"/>'
-        '<line x1="148" y1="31" x2="194" y2="31" stroke="var(--lavender)" stroke-width="0.9" opacity="0.55"/>'
+        '<text x="130" y="38" font-size="12" fill="currentColor" opacity="0.5">→</text>'
+        '<rect x="148" y="18" width="56" height="32" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
+        '<line x1="156" y1="28" x2="190" y2="28" stroke="var(--red)" stroke-width="2"/>'
+        '<line x1="156" y1="38" x2="196" y2="38" stroke="var(--lavender)" stroke-width="2"/>'
         "</svg>"
     ),
 }

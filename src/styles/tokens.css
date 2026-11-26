@@ -1,28 +1,25 @@
-/* Design Tokens — Multicolor Blossom Editorial Minimalism */
+/* Design Tokens — Flat Botanical Graphic + Editorial Minimalism */
 :root {
-  --bg: #fcfaf8;
-  --bg-veil: rgba(252, 250, 248, 0.78);
-  --bg-veil-strong: rgba(252, 250, 248, 0.92);
-  --ink: #221a1f;
-  --ink-muted: rgba(34, 26, 31, 0.58);
-  --ink-faint: rgba(34, 26, 31, 0.25);
-  --rule: rgba(132, 86, 112, 0.15);
-  --rule-strong: rgba(182, 46, 82, 0.54);
+  --bg: #faf8f5;
+  --surface: rgba(250, 248, 245, 0.94);
+  --surface-solid: #ffffff;
+  --plate: #f3efe9;
+  --ink: #1f1a1e;
+  --ink-muted: #6e646b;
+  --ink-faint: #bdb4ba;
+  --rule: #e4dce0;
+  --rule-strong: #c92a4e;
 
-  --red: #c9244b;          /* Velvet Rose Crimson */
-  --cosmos: #e86f9a;       /* Pink Cosmos */
-  --apricot: #eb964b;      /* Sunset Apricot / Yellow Cosmos */
-  --lavender: #9b72cf;     /* Violet & Ocean Song Rose */
-  --sky: #5e8fd6;          /* Hydrangea & Cornflower Blue */
-  --gold: #d89b32;         /* Stamen Pollen Gold */
-  --cosmos-soft: rgba(232, 111, 154, 0.12);
+  --red: #d43256;          /* Flat Crimson Rose */
+  --cosmos: #ee749c;       /* Flat Pink Cosmos */
+  --apricot: #f09748;      /* Flat Apricot Cosmos */
+  --lavender: #9b78de;     /* Flat Lilac & Mauve Rose */
+  --sky: #5f9be6;          /* Flat Cornflower & Hydrangea */
+  --mint: #5ebaa5;         /* Flat Celadon Accent */
+  --gold: #efb638;         /* Flat Marigold Center */
+  --cosmos-soft: #fbeaf0;
 
-  --tint: rgba(180, 96, 136, 0.05);
-  --plate: #f6f0f2;
-  --plate-grid: rgba(148, 96, 128, 0.06);
-  --plate-border: rgba(255, 252, 252, 0.90);
-  --shadow: 0 1.6rem 2.9rem -0.95rem rgba(54, 24, 42, 0.18);
-  --shadow-hover: 0 2.2rem 3.6rem -0.95rem rgba(86, 28, 56, 0.28);
+  --tint: #f5f0f2;
 
   --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -33,55 +30,49 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f0d13;
-  --bg-veil: rgba(17, 14, 22, 0.78);
-  --bg-veil-strong: rgba(17, 14, 22, 0.92);
-  --ink: #f4eef5;
-  --ink-muted: rgba(244, 238, 245, 0.62);
-  --ink-faint: rgba(244, 238, 245, 0.27);
-  --rule: rgba(216, 174, 224, 0.15);
-  --rule-strong: rgba(242, 88, 126, 0.64);
+  --bg: #121017;
+  --surface: rgba(22, 19, 29, 0.94);
+  --surface-solid: #1a1623;
+  --plate: #1d1927;
+  --ink: #f3eef5;
+  --ink-muted: #a49aa8;
+  --ink-faint: #524a58;
+  --rule: #2d2738;
+  --rule-strong: #f0567a;
 
-  --red: #f25278;
-  --cosmos: #f792b7;
-  --apricot: #f7b068;
-  --lavender: #be95f2;
-  --sky: #80b0f7;
-  --gold: #efc05d;
-  --cosmos-soft: rgba(247, 146, 183, 0.14);
+  --red: #f0567a;
+  --cosmos: #f68cb2;
+  --apricot: #f5a95b;
+  --lavender: #b894f2;
+  --sky: #78aef5;
+  --mint: #6ecab5;
+  --gold: #f5c24c;
+  --cosmos-soft: #2a1d29;
 
-  --tint: rgba(204, 138, 224, 0.075);
-  --plate: #191521;
-  --plate-grid: rgba(224, 182, 236, 0.055);
-  --plate-border: rgba(255, 234, 246, 0.13);
-  --shadow: 0 1.6rem 2.9rem -0.9rem rgba(0, 0, 0, 0.68);
-  --shadow-hover: 0 2.2rem 3.7rem -0.9rem rgba(0, 0, 0, 0.84);
+  --tint: #1e1928;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #0f0d13;
-    --bg-veil: rgba(17, 14, 22, 0.78);
-    --bg-veil-strong: rgba(17, 14, 22, 0.92);
-    --ink: #f4eef5;
-    --ink-muted: rgba(244, 238, 245, 0.62);
-    --ink-faint: rgba(244, 238, 245, 0.27);
-    --rule: rgba(216, 174, 224, 0.15);
-    --rule-strong: rgba(242, 88, 126, 0.64);
+    --bg: #121017;
+    --surface: rgba(22, 19, 29, 0.94);
+    --surface-solid: #1a1623;
+    --plate: #1d1927;
+    --ink: #f3eef5;
+    --ink-muted: #a49aa8;
+    --ink-faint: #524a58;
+    --rule: #2d2738;
+    --rule-strong: #f0567a;
 
-    --red: #f25278;
-    --cosmos: #f792b7;
-    --apricot: #f7b068;
-    --lavender: #be95f2;
-    --sky: #80b0f7;
-    --gold: #efc05d;
-    --cosmos-soft: rgba(247, 146, 183, 0.14);
+    --red: #f0567a;
+    --cosmos: #f68cb2;
+    --apricot: #f5a95b;
+    --lavender: #b894f2;
+    --sky: #78aef5;
+    --mint: #6ecab5;
+    --gold: #f5c24c;
+    --cosmos-soft: #2a1d29;
 
-    --tint: rgba(204, 138, 224, 0.075);
-    --plate: #191521;
-    --plate-grid: rgba(224, 182, 236, 0.055);
-    --plate-border: rgba(255, 234, 246, 0.13);
-    --shadow: 0 1.6rem 2.9rem -0.9rem rgba(0, 0, 0, 0.68);
-    --shadow-hover: 0 2.2rem 3.7rem -0.9rem rgba(0, 0, 0, 0.84);
+    --tint: #1e1928;
   }
 }

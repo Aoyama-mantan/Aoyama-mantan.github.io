@@ -1,7 +1,5 @@
 export function initMotion() {
-  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-  // 1. Topbar frosted state on scroll
+  // 1. Topbar flat surface on scroll
   const topbar = document.querySelector('.topbar:not(.topbar--doc)');
   if (topbar) {
     const onScroll = () => topbar.classList.toggle('is-scrolled', window.scrollY > 36);
@@ -9,7 +7,7 @@ export function initMotion() {
     onScroll();
   }
 
-  // 2. Left-edge botanical stem rail active sync
+  // 2. Left-edge station rail active sync
   const railTicks = document.querySelectorAll('.rail-tick');
   const navLinks = document.querySelectorAll('.topbar-nav .nav-link');
   if ('IntersectionObserver' in window && railTicks.length) {
@@ -31,26 +29,7 @@ export function initMotion() {
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // 3. 3D rose-metallic glass tilt on exhibit cards
-  if (!reducedMotion) {
-    document.querySelectorAll('.exhibit-frame').forEach((frame) => {
-      frame.addEventListener('mousemove', (e) => {
-        const rect = frame.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width;
-        const py = (e.clientY - rect.top) / rect.height;
-        frame.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
-        frame.style.setProperty('--ry', `${((px - 0.5) * 8).toFixed(2)}deg`);
-        frame.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-        frame.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-      });
-      frame.addEventListener('mouseleave', () => {
-        frame.style.setProperty('--rx', '0deg');
-        frame.style.setProperty('--ry', '0deg');
-      });
-    });
-  }
-
-  // 4. Archive category filter
+  // 3. Archive category filter
   const filterBtns = document.querySelectorAll('.filter-btn');
   const rows = document.querySelectorAll('.docs li[data-type]');
   if (filterBtns.length && rows.length) {
@@ -65,7 +44,7 @@ export function initMotion() {
     });
   }
 
-  // 5. Interactive petal breeze triggers (.js-bloom)
+  // 4. Interactive flat blossom shower triggers (.js-bloom)
   document.querySelectorAll('.js-bloom').forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       const rect = trigger.getBoundingClientRect();
