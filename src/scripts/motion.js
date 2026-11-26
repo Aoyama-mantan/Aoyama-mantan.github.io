@@ -9,7 +9,7 @@ export function initMotion() {
     onScroll();
   }
 
-  // 2. Left-edge station rail active sync
+  // 2. Left-edge botanical stem rail active sync
   const railTicks = document.querySelectorAll('.rail-tick');
   const navLinks = document.querySelectorAll('.topbar-nav .nav-link');
   if ('IntersectionObserver' in window && railTicks.length) {
@@ -31,7 +31,7 @@ export function initMotion() {
     sections.forEach((sec) => observer.observe(sec));
   }
 
-  // 3. 3D metallic glass tilt on exhibit cards
+  // 3. 3D rose-metallic glass tilt on exhibit cards
   if (!reducedMotion) {
     document.querySelectorAll('.exhibit-frame').forEach((frame) => {
       frame.addEventListener('mousemove', (e) => {
@@ -64,4 +64,19 @@ export function initMotion() {
       });
     });
   }
+
+  // 5. Interactive petal breeze triggers (.js-bloom)
+  document.querySelectorAll('.js-bloom').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      const rect = trigger.getBoundingClientRect();
+      window.dispatchEvent(
+        new CustomEvent('garden:bloom', {
+          detail: {
+            x: e.clientX || rect.left + rect.width / 2,
+            y: e.clientY || rect.top + rect.height / 2,
+          },
+        })
+      );
+    });
+  });
 }

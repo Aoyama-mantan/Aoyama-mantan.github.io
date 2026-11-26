@@ -36,7 +36,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 1px solid var(--red);
   outline-offset: 4px;
 }
 
@@ -51,18 +51,34 @@ button:focus-visible {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  font-size: clamp(1.38rem, 2.2vw, 1.88rem);
+  letter-spacing: 0.035em;
   line-height: 1;
   color: var(--ink);
   margin: 0;
 }
 
+.wordmark-floret {
+  width: 14px;
+  height: 14px;
+  color: var(--red);
+  opacity: 0.88;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
 .wordmark:hover {
   color: var(--red);
+}
+
+.wordmark:hover .wordmark-floret {
+  transform: rotate(45deg) scale(1.1);
+  color: var(--cosmos);
 }
 
 .micro {

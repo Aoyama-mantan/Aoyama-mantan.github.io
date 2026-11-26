@@ -7,7 +7,7 @@
   <title>{{title}} · {{site_name}}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
   <script>
     (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
   </script>
@@ -25,6 +25,13 @@
     </div>
     <div class="topbar-right">
       <a class="wordmark" href="{{root}}index.html" style="font-size: 1.2rem;">{{site_name}}</a>
+      <button type="button" class="bloom-btn js-bloom" aria-label="拂花：轻落波斯菊与玫瑰花瓣" title="拂花：轻落波斯菊与玫瑰花瓣">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="2.1" fill="var(--gold)" stroke="none"/>
+          <path d="M12 3.2c1.4 2.1 1.4 4.8 0 6.6-1.4-1.8-1.4-4.5 0-6.6zM12 14.2c1.4 1.8 1.4 4.5 0 6.6-1.4-2.1-1.4-4.8 0-6.6zM3.2 12c2.1-1.4 4.8-1.4 6.6 0-1.8 1.4-4.5 1.4-6.6 0zM14.2 12c1.8-1.4 4.5-1.4 6.6 0-2.1 1.4-4.8 1.4-6.6 0z"/>
+          <path d="M5.8 5.8c2.4.5 4.3 2.4 4.7 4.7-2.3-.4-4.2-2.3-4.7-4.7zM13.5 13.5c2.3.4 4.2 2.3 4.7 4.7-2.4-.5-4.3-2.4-4.7-4.7zM18.2 5.8c-.5 2.4-2.4 4.3-4.7 4.7.4-2.3 2.3-4.2 4.7-4.7zM10.5 13.5c-.4 2.3-2.3 4.2-4.7 4.7.5-2.4 2.4-4.3 4.7-4.7z"/>
+        </svg>
+      </button>
       <button type="button" class="theme-btn" aria-label="配色：自动（点击切换）" title="配色：自动（点击切换）">
         <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
         <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
@@ -39,6 +46,19 @@
       <h1 class="doc-title">{{title}}</h1>
       <div class="prose">
         {{body}}
+      </div>
+      <div class="doc-fleuron" aria-hidden="true">
+        <svg viewBox="0 0 120 32" fill="none" stroke="currentColor">
+          <line x1="6" y1="16" x2="42" y2="16" stroke="var(--rule-strong)"/>
+          <line x1="78" y1="16" x2="114" y2="16" stroke="var(--rule-strong)"/>
+          <g transform="translate(60 16)">
+            <ellipse rx="2.6" ry="9" stroke="var(--cosmos)" stroke-width="0.9"/>
+            <ellipse rx="2.6" ry="9" transform="rotate(45)" stroke="var(--cosmos)" stroke-width="0.9"/>
+            <ellipse rx="2.6" ry="9" transform="rotate(90)" stroke="var(--red)" stroke-width="0.9"/>
+            <ellipse rx="2.6" ry="9" transform="rotate(135)" stroke="var(--cosmos)" stroke-width="0.9"/>
+            <circle r="2.4" fill="var(--gold)" stroke="none"/>
+          </g>
+        </svg>
       </div>
     </article>
   </main>

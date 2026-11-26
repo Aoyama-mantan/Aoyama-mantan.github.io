@@ -7,7 +7,7 @@
   <title>{{title}}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
   <script>
     (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
   </script>
@@ -20,15 +20,28 @@
   <canvas id="backdrop" aria-hidden="true"></canvas>
 
   <nav class="station-rail" aria-label="页面分区导航">
-    <a class="rail-tick is-active" href="#top" aria-label="Landing" title="Landing"><span class="rail-bar"></span></a>
-    <a class="rail-tick" href="#about" aria-label="About" title="About"><span class="rail-bar"></span></a>
+    <a class="rail-tick is-active" href="#top" aria-label="Blossom Horizon" title="Blossom Horizon"><span class="rail-bar"></span></a>
+    <a class="rail-tick" href="#about" aria-label="About & Flora" title="About & Flora"><span class="rail-bar"></span></a>
     <a class="rail-tick" href="#projects" aria-label="Projects" title="Projects"><span class="rail-bar"></span></a>
     <a class="rail-tick" href="#docs" aria-label="Archive" title="Archive"><span class="rail-bar"></span></a>
   </nav>
 
   <header class="topbar">
     <div class="topbar-left">
-      <a class="wordmark" href="#top">{{name}}</a>
+      <a class="wordmark" href="#top">
+        <svg class="wordmark-floret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="12" cy="12" r="2.2" fill="var(--gold)" stroke="none"/>
+          <ellipse cx="12" cy="5.5" rx="2.1" ry="4.2" stroke="var(--cosmos)"/>
+          <ellipse cx="12" cy="18.5" rx="2.1" ry="4.2" stroke="var(--cosmos)"/>
+          <ellipse cx="5.5" cy="12" rx="4.2" ry="2.1" stroke="var(--apricot)"/>
+          <ellipse cx="18.5" cy="12" rx="4.2" ry="2.1" stroke="var(--apricot)"/>
+          <ellipse cx="12" cy="5.5" rx="2.1" ry="4.2" transform="rotate(45 12 12)" stroke="var(--lavender)"/>
+          <ellipse cx="12" cy="18.5" rx="2.1" ry="4.2" transform="rotate(45 12 12)" stroke="var(--lavender)"/>
+          <ellipse cx="5.5" cy="12" rx="4.2" ry="2.1" transform="rotate(45 12 12)" stroke="var(--red)"/>
+          <ellipse cx="18.5" cy="12" rx="4.2" ry="2.1" transform="rotate(45 12 12)" stroke="var(--red)"/>
+        </svg>
+        <span>{{name}}</span>
+      </a>
     </div>
     <div class="topbar-right">
       <nav class="topbar-nav" aria-label="主导航">
@@ -36,6 +49,13 @@
         <a class="nav-link" href="#projects">PROJECTS</a>
         <a class="nav-link" href="#docs">ARCHIVE</a>
       </nav>
+      <button type="button" class="bloom-btn js-bloom" aria-label="拂花：漫散缤纷花朵与花瓣" title="拂花：漫散缤纷花朵与花瓣">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="2.1" fill="var(--gold)" stroke="none"/>
+          <path d="M12 3.2c1.4 2.1 1.4 4.8 0 6.6-1.4-1.8-1.4-4.5 0-6.6zM12 14.2c1.4 1.8 1.4 4.5 0 6.6-1.4-2.1-1.4-4.8 0-6.6zM3.2 12c2.1-1.4 4.8-1.4 6.6 0-1.8 1.4-4.5 1.4-6.6 0zM14.2 12c1.8-1.4 4.5-1.4 6.6 0-2.1 1.4-4.8 1.4-6.6 0z"/>
+          <path d="M5.8 5.8c2.4.5 4.3 2.4 4.7 4.7-2.3-.4-4.2-2.3-4.7-4.7zM13.5 13.5c2.3.4 4.2 2.3 4.7 4.7-2.4-.5-4.3-2.4-4.7-4.7zM18.2 5.8c-.5 2.4-2.4 4.3-4.7 4.7.4-2.3 2.3-4.2 4.7-4.7zM10.5 13.5c-.4 2.3-2.3 4.2-4.7 4.7.5-2.4 2.4-4.3 4.7-4.7z"/>
+        </svg>
+      </button>
       <button type="button" class="theme-btn" aria-label="配色：自动（点击切换）" title="配色：自动（点击切换）">
         <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
         <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
@@ -45,14 +65,36 @@
   </header>
 
   <main class="site-shell">
-    <!-- Station 1: Landing Horizon -->
+    <!-- Station 1: Landing Blossom Horizon -->
     <section id="top" class="station-landing" aria-label="Landing">
       <div class="landing-anchor">
+        <!-- Stemless floating trio of Cosmos, Rose & Hydrangea blossoms -->
+        <svg class="landing-crest" viewBox="0 0 140 110" aria-hidden="true" fill="none">
+          <g transform="translate(46 44)">
+            <ellipse rx="5" ry="17" stroke="var(--cosmos)" stroke-width="1"/>
+            <ellipse rx="5" ry="17" transform="rotate(45)" stroke="var(--apricot)" stroke-width="1"/>
+            <ellipse rx="5" ry="17" transform="rotate(90)" stroke="var(--cosmos)" stroke-width="1"/>
+            <ellipse rx="5" ry="17" transform="rotate(135)" stroke="var(--lavender)" stroke-width="1"/>
+            <circle r="3.8" fill="var(--gold)"/>
+          </g>
+          <g transform="translate(88 34)">
+            <circle r="13" stroke="var(--red)" stroke-width="0.95"/>
+            <path d="M0 -9 C6 -9, 10 -3, 8 3 C6 8, -3 9, -7 4 C-10 -1, -6 -8, 0 -9 Z" stroke="var(--red)" stroke-width="0.9"/>
+            <circle r="2.6" fill="var(--red)"/>
+          </g>
+          <g transform="translate(72 72)">
+            <ellipse rx="4" ry="9.5" stroke="var(--sky)" stroke-width="0.95"/>
+            <ellipse rx="4" ry="9.5" transform="rotate(90)" stroke="var(--sky)" stroke-width="0.95"/>
+            <circle r="2.2" fill="var(--gold)"/>
+          </g>
+        </svg>
+
         <div class="landing-kicker">
           <span class="beacon" aria-hidden="true"></span>
           <span class="micro">{{kicker}}</span>
         </div>
         <h1 class="landing-title">{{name}}</h1>
+        <p class="floral-motto">Cosmos · Rosa · Camellia <span>· 繁花漫舞的数字标本馆</span></p>
         <nav class="landing-nav" aria-label="Station links">
           <a href="#about">ABOUT</a>
           <a href="#projects">PROJECTS</a>
@@ -67,17 +109,30 @@
           <a class="social-icon" href="#docs" aria-label="Archive" title="Archive">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
           </a>
+          <button type="button" class="floral-pill js-bloom" title="点击漫散缤纷花朵">
+            <span>✿</span>
+            <span>BLOSSOM SHOWER · 拂花</span>
+          </button>
         </div>
       </div>
       <div class="scroll-cue" aria-hidden="true">
-        <span>SCROLL</span>
+        <span>BLOSSOM SCROLL</span>
         <span class="scroll-cue-line"></span>
       </div>
     </section>
 
-    <!-- Station 2: About & Telemetry -->
+    <!-- Station 2: About & Stemless Blossom Plate -->
     <section id="about" class="station" aria-labelledby="about-heading">
       <div class="station-panel">
+        <svg class="panel-corner-flora" viewBox="0 0 120 120" aria-hidden="true" fill="none">
+          <g transform="translate(76 74)" stroke="var(--lavender)" stroke-width="1">
+            <circle r="26" stroke-dasharray="2 3" opacity="0.5"/>
+            <path d="M0 -20 C12 -20, 20 -10, 18 2 C16 14, 4 20, -8 18 C-18 16, -22 4, -18 -8 C-14 -16, -6 -20, 0 -20 Z"/>
+            <path d="M0 -13 C8 -13, 13 -6, 11 2 C9 10, 1 13, -6 11 C-12 9, -14 1, -10 -6 C-7 -11, -3 -13, 0 -13 Z"/>
+            <path d="M-4 -5 C3 -7, 7 -2, 5 4 C3 8, -3 8, -6 3 C-8 -1, -6 -4, -4 -5 Z" fill="var(--lavender)" fill-opacity="0.28"/>
+          </g>
+        </svg>
+
         <div class="about-grid">
           <div class="about-columns">
             <div class="about-block">
@@ -93,21 +148,48 @@
           </div>
 
           <div class="about-block">
-            <h2 class="sec-heading">TELEMETRY</h2>
-            <svg class="signal-matrix" viewBox="0 0 280 68" aria-hidden="true">
-              <g fill="currentColor" opacity="0.22">
-                <circle cx="8" cy="10" r="1.4"/><circle cx="24" cy="10" r="1.4"/><circle cx="40" cy="10" r="1.4"/><circle cx="56" cy="10" r="1.4"/><circle cx="72" cy="10" r="1.4"/><circle cx="88" cy="10" r="1.4"/><circle cx="104" cy="10" r="1.4"/><circle cx="120" cy="10" r="1.4"/><circle cx="136" cy="10" r="1.4"/><circle cx="152" cy="10" r="1.4"/><circle cx="168" cy="10" r="1.4"/><circle cx="184" cy="10" r="1.4"/><circle cx="200" cy="10" r="1.4"/><circle cx="216" cy="10" r="1.4"/><circle cx="232" cy="10" r="1.4"/><circle cx="248" cy="10" r="1.4"/><circle cx="264" cy="10" r="1.4"/>
-                <circle cx="8" cy="26" r="1.4"/><circle cx="24" cy="26" r="1.4"/><circle cx="40" cy="26" r="1.4"/><circle cx="56" cy="26" r="1.4"/><circle cx="72" cy="26" r="1.4"/><circle cx="88" cy="26" r="1.4"/><circle cx="104" cy="26" r="1.4"/><circle cx="120" cy="26" r="1.4"/><circle cx="136" cy="26" r="1.4"/><circle cx="152" cy="26" r="1.4"/><circle cx="168" cy="26" r="1.4"/><circle cx="184" cy="26" r="1.4"/><circle cx="200" cy="26" r="1.4"/><circle cx="216" cy="26" r="1.4"/><circle cx="232" cy="26" r="1.4"/><circle cx="248" cy="26" r="1.4"/><circle cx="264" cy="26" r="1.4"/>
-                <circle cx="8" cy="42" r="1.4"/><circle cx="24" cy="42" r="1.4"/><circle cx="40" cy="42" r="1.4"/><circle cx="56" cy="42" r="1.4"/><circle cx="72" cy="42" r="1.4"/><circle cx="88" cy="42" r="1.4"/><circle cx="104" cy="42" r="1.4"/><circle cx="120" cy="42" r="1.4"/><circle cx="136" cy="42" r="1.4"/><circle cx="152" cy="42" r="1.4"/><circle cx="168" cy="42" r="1.4"/><circle cx="184" cy="42" r="1.4"/><circle cx="200" cy="42" r="1.4"/><circle cx="216" cy="42" r="1.4"/><circle cx="232" cy="42" r="1.4"/><circle cx="248" cy="42" r="1.4"/><circle cx="264" cy="42" r="1.4"/>
-                <circle cx="8" cy="58" r="1.4"/><circle cx="24" cy="58" r="1.4"/><circle cx="40" cy="58" r="1.4"/><circle cx="56" cy="58" r="1.4"/><circle cx="72" cy="58" r="1.4"/><circle cx="88" cy="58" r="1.4"/><circle cx="104" cy="58" r="1.4"/><circle cx="120" cy="58" r="1.4"/><circle cx="136" cy="58" r="1.4"/><circle cx="152" cy="58" r="1.4"/><circle cx="168" cy="58" r="1.4"/><circle cx="184" cy="58" r="1.4"/><circle cx="200" cy="58" r="1.4"/><circle cx="216" cy="58" r="1.4"/><circle cx="232" cy="58" r="1.4"/><circle cx="248" cy="58" r="1.4"/><circle cx="264" cy="58" r="1.4"/>
+            <h2 class="sec-heading">FLORA / TELEMETRY</h2>
+            <!-- Top-View Stemless Multicolor Blossom Plate (Zero stems/leaves) -->
+            <svg class="herbarium-plate" viewBox="0 0 300 92" aria-label="多色花朵图谱：波斯菊、玫瑰、银莲与绣球">
+              <line x1="100" y1="8" x2="100" y2="84" stroke="currentColor" opacity="0.12"/>
+              <line x1="200" y1="8" x2="200" y2="84" stroke="currentColor" opacity="0.12"/>
+
+              <!-- Blossom I: Cosmos (波斯菊 — 樱粉与暖杏双色花瓣) -->
+              <g transform="translate(50 40)">
+                <ellipse rx="4.2" ry="17" fill="var(--cosmos)" fill-opacity="0.24" stroke="var(--cosmos)" stroke-width="1"/>
+                <ellipse rx="4.2" ry="17" transform="rotate(45)" fill="var(--apricot)" fill-opacity="0.22" stroke="var(--apricot)" stroke-width="1"/>
+                <ellipse rx="4.2" ry="17" transform="rotate(90)" fill="var(--cosmos)" fill-opacity="0.24" stroke="var(--cosmos)" stroke-width="1"/>
+                <ellipse rx="4.2" ry="17" transform="rotate(135)" fill="var(--apricot)" fill-opacity="0.22" stroke="var(--apricot)" stroke-width="1"/>
+                <circle r="4.2" fill="var(--gold)"/>
               </g>
-              <g fill="var(--red)">
-                <circle cx="72" cy="26" r="2.6"/>
-                <circle cx="152" cy="42" r="2.2" opacity="0.75"/>
-                <circle cx="216" cy="26" r="3.1"/>
-                <circle cx="232" cy="42" r="2.1" opacity="0.65"/>
+              <text x="50" y="83" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor" opacity="0.60">I · COSMOS 波斯菊</text>
+
+              <!-- Blossom II: Rosa (玫瑰 — 绯红与紫罗兰层叠花冠) -->
+              <g transform="translate(150 40)">
+                <circle r="16.5" fill="var(--red)" fill-opacity="0.14" stroke="var(--red)" stroke-width="1"/>
+                <path d="M0 -13.5 C9.5 -13.5, 14.5 -5, 11 4.5 C7.5 12, -5 14, -11 7 C-15.5 0, -11 -11, 0 -13.5 Z" fill="var(--lavender)" fill-opacity="0.20" stroke="var(--red)" stroke-width="0.95"/>
+                <path d="M1 -8 C6.5 -8, 9 -2.5, 6.5 3 C4 7.5, -3.5 8.5, -6.5 3.5 C-9 -1, -5.5 -7, 1 -8 Z" fill="var(--red)" fill-opacity="0.35" stroke="var(--red)" stroke-width="0.9"/>
+                <circle r="3" fill="var(--red)"/>
               </g>
+              <text x="150" y="83" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor" opacity="0.60">II · ROSA 玫瑰</text>
+
+              <!-- Blossom III: Anemone & Hydrangea (晴空蓝与雾紫纯花朵簇) -->
+              <g transform="translate(250 40)">
+                <g transform="translate(-8 -4)">
+                  <ellipse rx="4.5" ry="11" fill="var(--sky)" fill-opacity="0.24" stroke="var(--sky)" stroke-width="0.95"/>
+                  <ellipse rx="4.5" ry="11" transform="rotate(60)" fill="var(--sky)" fill-opacity="0.24" stroke="var(--sky)" stroke-width="0.95"/>
+                  <ellipse rx="4.5" ry="11" transform="rotate(120)" fill="var(--sky)" fill-opacity="0.24" stroke="var(--sky)" stroke-width="0.95"/>
+                  <circle r="2.6" fill="var(--lavender)"/>
+                </g>
+                <g transform="translate(11 7)">
+                  <ellipse rx="3.8" ry="8.5" fill="var(--lavender)" fill-opacity="0.26" stroke="var(--lavender)" stroke-width="0.9"/>
+                  <ellipse rx="3.8" ry="8.5" transform="rotate(90)" fill="var(--lavender)" fill-opacity="0.26" stroke="var(--lavender)" stroke-width="0.9"/>
+                  <circle r="2.1" fill="var(--gold)"/>
+                </g>
+              </g>
+              <text x="250" y="83" text-anchor="middle" font-size="7" letter-spacing="1.2" fill="currentColor" opacity="0.60">III · AZURE &amp; LILAC 繁花</text>
             </svg>
+
             <div class="telemetry-box">
               {{telemetry_rows}}
             </div>
@@ -127,7 +209,7 @@
     <!-- Station 4: Archive / Posts -->
     <section id="docs" class="station" aria-labelledby="docs-heading">
       <div class="station-panel">
-        <h2 id="docs-heading" class="sec-heading">ARCHIVE / INDEX</h2>
+        <h2 id="docs-heading" class="sec-heading">ARCHIVE / BLOSSOM INDEX</h2>
         <div class="dataline">
           <span class="micro">共 {{post_count}} 篇归档</span>
           {{filter_bar}}
@@ -141,7 +223,7 @@
 
   <footer>
     <span class="micro">© {{year}} {{name_upper}}</span>
-    <span class="micro">ZERO-FRAMEWORK STATIC SITE</span>
+    <span class="micro footer-flora">COSMOS <span class="footer-flora-dot">✿</span> ROSA <span class="footer-flora-dot">✿</span> CAMELLIA</span>
   </footer>
 </body>
 </html>

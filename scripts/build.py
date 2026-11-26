@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-framework static site builder.
+"""Zero-framework botanical static site builder.
 
 Reads:
   - config/site.json
@@ -19,51 +19,88 @@ import hashlib
 import html
 import json
 import pathlib
+import posixpath
+import re
 import shutil
 import sys
 import urllib.parse
 
-try:
-    import markdown
-except ImportError:
-    print("Missing dependency: run `pip install -r scripts/requirements.txt`", file=sys.stderr)
-    raise SystemExit(1)
+
+def render_markdown(text: str) -> str:
+    try:
+        import markdown
+        return markdown.Markdown(extensions=["extra", "sane_lists"]).convert(text)
+    except ImportError:
+        try:
+            from markdown_it import MarkdownIt
+            return MarkdownIt("commonmark").enable("table").render(text)
+        except ImportError:
+            print("Missing dependency: run `pip install -r scripts/requirements.txt`", file=sys.stderr)
+            raise SystemExit(1)
+
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 POSTS_DIR = ROOT / "content" / "posts"
 
 SCHEMATICS = {
-    "pipeline": (
-        '<svg class="exhibit-schematic" viewBox="0 0 220 44" aria-hidden="true">'
-        '<line x1="0" y1="22" x2="220" y2="22" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>'
-        '<rect x="14" y="12" width="38" height="20" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.65"/>'
-        '<rect x="88" y="12" width="44" height="20" fill="none" stroke="var(--red)" stroke-width="1"/>'
-        '<rect x="166" y="12" width="38" height="20" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.65"/>'
+    "rose_pipeline": (
+        '<svg class="exhibit-schematic" viewBox="0 0 220 56" aria-hidden="true" fill="none">'
+        '<line x1="8" y1="28" x2="212" y2="28" stroke="currentColor" stroke-width="0.75" opacity="0.24"/>'
+        '<rect x="16" y="16" width="38" height="24" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
+        '<rect x="166" y="16" width="38" height="24" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
+        '<g transform="translate(110 28)">'
+        '<circle r="19" stroke="var(--apricot)" stroke-width="0.75" stroke-dasharray="2 2.5" opacity="0.75"/>'
+        '<path d="M0 -14 C9 -14, 15 -5, 12 5 C9 13, -4 15, -11 8 C-16 1, -11 -12, 0 -14 Z" fill="var(--red)" fill-opacity="0.18" stroke="var(--red)" stroke-width="1"/>'
+        '<path d="M1 -8 C6 -8, 9 -2, 6 3.5 C4 8, -4 8.5, -7 3.5 C-9 -1, -5 -7.5, 1 -8 Z" fill="var(--lavender)" fill-opacity="0.28" stroke="var(--red)" stroke-width="0.95"/>'
+        '<circle r="2.8" fill="var(--red)"/>'
+        "</g>"
         "</svg>"
     ),
-    "graph": (
-        '<svg class="exhibit-schematic" viewBox="0 0 220 44" aria-hidden="true">'
-        '<line x1="20" y1="8" x2="110" y2="36" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>'
-        '<line x1="20" y1="36" x2="110" y2="8" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>'
-        '<line x1="110" y1="8" x2="200" y2="36" stroke="var(--red)" stroke-width="0.9" opacity="0.8"/>'
-        '<circle cx="20" cy="8" r="2.5" fill="currentColor" opacity="0.6"/>'
-        '<circle cx="20" cy="36" r="2.5" fill="currentColor" opacity="0.6"/>'
-        '<circle cx="110" cy="8" r="2.8" fill="var(--red)"/>'
-        '<circle cx="110" cy="36" r="2.5" fill="currentColor" opacity="0.6"/>'
-        '<circle cx="200" cy="36" r="2.5" fill="currentColor" opacity="0.6"/>'
+    "cosmos_graph": (
+        '<svg class="exhibit-schematic" viewBox="0 0 220 56" aria-hidden="true" fill="none">'
+        '<line x1="26" y1="12" x2="110" y2="28" stroke="var(--sky)" stroke-width="0.85" opacity="0.55"/>'
+        '<line x1="26" y1="44" x2="110" y2="28" stroke="var(--lavender)" stroke-width="0.85" opacity="0.55"/>'
+        '<line x1="110" y1="28" x2="194" y2="14" stroke="var(--apricot)" stroke-width="0.9" opacity="0.72"/>'
+        '<line x1="110" y1="28" x2="194" y2="42" stroke="var(--red)" stroke-width="0.9" opacity="0.72"/>'
+        '<circle cx="26" cy="12" r="2.8" fill="var(--sky)"/>'
+        '<circle cx="26" cy="44" r="2.8" fill="var(--lavender)"/>'
+        '<circle cx="194" cy="14" r="2.8" fill="var(--apricot)"/>'
+        '<circle cx="194" cy="42" r="2.8" fill="var(--red)"/>'
+        '<g transform="translate(110 28)">'
+        '<ellipse rx="3.5" ry="14.5" fill="var(--cosmos)" fill-opacity="0.22" stroke="var(--cosmos)" stroke-width="0.95"/>'
+        '<ellipse rx="3.5" ry="14.5" transform="rotate(45)" fill="var(--apricot)" fill-opacity="0.20" stroke="var(--apricot)" stroke-width="0.95"/>'
+        '<ellipse rx="3.5" ry="14.5" transform="rotate(90)" fill="var(--lavender)" fill-opacity="0.22" stroke="var(--lavender)" stroke-width="0.95"/>'
+        '<ellipse rx="3.5" ry="14.5" transform="rotate(135)" fill="var(--cosmos)" fill-opacity="0.22" stroke="var(--cosmos)" stroke-width="0.95"/>'
+        '<circle r="3.4" fill="var(--gold)"/>'
+        "</g>"
         "</svg>"
     ),
-    "matrix": (
-        '<svg class="exhibit-schematic" viewBox="0 0 220 44" aria-hidden="true">'
-        '<rect x="18" y="6" width="32" height="32" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>'
-        '<text x="64" y="26" font-size="11" fill="currentColor" opacity="0.5">→</text>'
-        '<rect x="86" y="6" width="16" height="32" fill="none" stroke="var(--red)" stroke-width="1"/>'
-        '<text x="114" y="26" font-size="11" fill="currentColor" opacity="0.5">→</text>'
-        '<rect x="134" y="14" width="64" height="16" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>'
+    "herbarium_matrix": (
+        '<svg class="exhibit-schematic" viewBox="0 0 220 56" aria-hidden="true" fill="none">'
+        '<rect x="18" y="10" width="34" height="36" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
+        '<g transform="translate(35 28)">'
+        '<ellipse rx="3" ry="7.5" fill="var(--sky)" fill-opacity="0.28" stroke="var(--sky)" stroke-width="0.9"/>'
+        '<ellipse rx="3" ry="7.5" transform="rotate(90)" fill="var(--sky)" fill-opacity="0.28" stroke="var(--sky)" stroke-width="0.9"/>'
+        '<circle r="1.9" fill="var(--gold)"/>'
+        "</g>"
+        '<text x="66" y="32" font-size="11" fill="currentColor" opacity="0.45">→</text>'
+        '<g transform="translate(98 28)">'
+        '<ellipse rx="2.8" ry="11" stroke="var(--red)" stroke-width="0.9"/>'
+        '<ellipse rx="2.8" ry="11" transform="rotate(60)" stroke="var(--apricot)" stroke-width="0.9"/>'
+        '<ellipse rx="2.8" ry="11" transform="rotate(120)" stroke="var(--lavender)" stroke-width="0.9"/>'
+        '<circle r="2.4" fill="var(--gold)"/>'
+        "</g>"
+        '<text x="122" y="32" font-size="11" fill="currentColor" opacity="0.45">→</text>'
+        '<rect x="140" y="14" width="62" height="28" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>'
+        '<line x1="148" y1="23" x2="188" y2="23" stroke="var(--red)" stroke-width="1" opacity="0.75"/>'
+        '<line x1="148" y1="31" x2="194" y2="31" stroke="var(--lavender)" stroke-width="0.9" opacity="0.55"/>'
         "</svg>"
     ),
 }
+SCHEMATICS["pipeline"] = SCHEMATICS["rose_pipeline"]
+SCHEMATICS["graph"] = SCHEMATICS["cosmos_graph"]
+SCHEMATICS["matrix"] = SCHEMATICS["herbarium_matrix"]
 
 
 def parse_front_matter(text: str) -> tuple[dict, str]:
@@ -78,6 +115,19 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
             k, _, v = line.partition(":")
             fm[k.strip()] = v.strip().strip('"').strip("'")
     return fm, text[end + 4:]
+
+
+def estimate_read_minutes(body: str) -> int:
+    """Estimate reading time combining CJK characters, Latin words, and code lines."""
+    code_blocks = re.findall(r"```[\s\S]*?```", body)
+    code_lines = sum(block.count("\n") for block in code_blocks)
+    prose = re.sub(r"```[\s\S]*?```", " ", body)
+    prose = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", prose)
+    prose = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", prose)
+    cjk_chars = len(re.findall(r"[\u4e00-\u9fff\u3400-\u4dbf]", prose))
+    latin_words = len(re.findall(r"[A-Za-z0-9_]+", prose))
+    minutes = cjk_chars / 380.0 + latin_words / 220.0 + code_lines / 35.0
+    return max(1, round(minutes))
 
 
 def compute_asset_hash() -> str:
@@ -110,19 +160,41 @@ def collect_posts() -> tuple[list[dict], list[tuple[pathlib.Path, pathlib.Path]]
         slug = (fm.get("slug") or rel.with_suffix("").as_posix()).strip("/")
         out_rel = f"posts/{slug}.html"
         date = (fm.get("date") or dt.date.fromtimestamp(path.stat().st_mtime).isoformat())[:10]
-        words = len(body.strip())
-        read_min = max(1, round(words / 450))
         posts.append({
+            "src_rel": rel.as_posix(),
             "title": fm.get("title") or path.stem,
             "type": fm.get("type") or "NOTE",
             "date": date,
             "summary": fm.get("summary", ""),
             "out_rel": out_rel,
             "body": body,
-            "read_min": read_min,
+            "read_min": estimate_read_minutes(body),
         })
     posts.sort(key=lambda p: (p["date"], p["out_rel"]), reverse=True)
     return posts, attachments
+
+
+def rewrite_md_links(body_html: str, post: dict, post_map: dict[str, str], unresolved: list[str]) -> str:
+    """Rewrite relative .md links inside post content to rendered .html routes."""
+    src_dir = pathlib.PurePosixPath(post["src_rel"]).parent
+    out_dir = pathlib.PurePosixPath(post["out_rel"]).parent
+
+    def repl(match: re.Match) -> str:
+        attr, raw_href = match.group(1), match.group(2)
+        if re.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|#|//)", raw_href):
+            return match.group(0)
+        path_part, sep, frag = raw_href.partition("#")
+        if not path_part.lower().endswith((".md", ".markdown")):
+            return match.group(0)
+        target = posixpath.normpath((src_dir / urllib.parse.unquote(path_part)).as_posix())
+        if target in post_map:
+            new_rel = posixpath.relpath(post_map[target], out_dir.as_posix())
+            quoted = urllib.parse.quote(new_rel)
+            return f'{attr}="{quoted}{sep}{frag}"'
+        unresolved.append(f'{post["src_rel"]} -> {raw_href}')
+        return match.group(0)
+
+    return re.sub(r'(href)="([^"]+)"', repl, body_html)
 
 
 def render_projects(projects: list[dict]) -> str:
@@ -130,7 +202,7 @@ def render_projects(projects: list[dict]) -> str:
     cards = []
     for idx, item in enumerate(projects, 1):
         ext = ' target="_blank" rel="noopener noreferrer"' if item.get("external") else ""
-        schematic = SCHEMATICS.get(item.get("schematic", "pipeline"), SCHEMATICS["pipeline"])
+        schematic = SCHEMATICS.get(item.get("schematic", "rose_pipeline"), SCHEMATICS["rose_pipeline"])
         cards.append(
             f'        <article class="exhibit-card">\n'
             f'          <div class="exhibit-counter"># <span>{idx:02d}</span> / {total:02d}</div>\n'
@@ -144,11 +216,13 @@ def render_projects(projects: list[dict]) -> str:
             f'              <h3 class="exhibit-plate-title">{html.escape(item["plateTitle"])}</h3>\n'
             f'            </div>\n'
             f'          </a>\n'
-            f'          <div class="exhibit-meta">\n'
-            f'            <h3 class="exhibit-name">{html.escape(item["name"])}</h3>\n'
-            f'            <a class="exhibit-cta" href="{html.escape(item["href"], quote=True)}"{ext}>{html.escape(item["cta"])}</a>\n'
+            f'          <div class="exhibit-caption">\n'
+            f'            <div class="exhibit-meta">\n'
+            f'              <h3 class="exhibit-name">{html.escape(item["name"])}</h3>\n'
+            f'              <a class="exhibit-cta" href="{html.escape(item["href"], quote=True)}"{ext}>{html.escape(item["cta"])}</a>\n'
+            f'            </div>\n'
+            f'            <p class="exhibit-desc">{html.escape(item["description"])}</p>\n'
             f'          </div>\n'
-            f'          <p class="exhibit-desc">{html.escape(item["description"])}</p>\n'
             f'        </article>'
         )
     return "\n".join(cards)
@@ -170,6 +244,8 @@ def build() -> None:
     (DIST / ".nojekyll").write_bytes(b"")
 
     posts, attachments = collect_posts()
+    post_map = {p["src_rel"]: p["out_rel"] for p in posts}
+    unresolved: list[str] = []
 
     # Copy post attachments
     for src, dst in attachments:
@@ -179,7 +255,8 @@ def build() -> None:
     # Render individual post pages
     post_tpl = (ROOT / "src" / "templates" / "post.html").read_text(encoding="utf-8")
     for post in posts:
-        body_html = markdown.Markdown(extensions=["extra", "sane_lists"]).convert(post["body"])
+        body_html = render_markdown(post["body"])
+        body_html = rewrite_md_links(body_html, post, post_map, unresolved)
         depth = len(pathlib.PurePosixPath(post["out_rel"]).parts) - 1
         root_rel = "../" * depth
         meta = f"{post['date']} · {post['type']} · {post['read_min']} MIN READ"
@@ -217,7 +294,7 @@ def build() -> None:
     telemetry_rows_list.append(
         f'              <div class="telemetry-row">'
         f'<span class="telemetry-label">ARCHIVE</span>'
-        f'<span class="telemetry-val">{len(posts)} POSTS</span></div>'
+        f'<span class="telemetry-val">{len(posts)} SPECIMENS</span></div>'
     )
     telemetry_rows = "\n".join(telemetry_rows_list)
 
@@ -234,9 +311,9 @@ def build() -> None:
     if not posts:
         post_rows = (
             '          <li class="is-empty">\n'
-            '            <span class="d">—</span>\n'
-            '            <span class="t">暂无已发布归档。将 Markdown 放入 <code>content/posts/</code> 并推送即可自动生成。</span>\n'
-            '            <span class="k">EMPTY</span>\n'
+            '            <span class="d">✿</span>\n'
+            '            <span class="t">繁花归档尚待采撷。将 Markdown 笔记放入 <code>content/posts/</code> 并推送即可自动成页。</span>\n'
+            '            <span class="k">BLOOM</span>\n'
             '          </li>'
         )
     else:
@@ -270,6 +347,8 @@ def build() -> None:
         .replace("{{post_rows}}", post_rows)
     )
     (DIST / "index.html").write_bytes(index_html.encode("utf-8"))
+    if unresolved:
+        print("Warning: unresolved markdown links: " + "; ".join(sorted(set(unresolved))), file=sys.stderr)
     print(f"Built dist/ successfully ({len(posts)} posts, {len(attachments)} attachments, asset hash {asset_v})")
 
 

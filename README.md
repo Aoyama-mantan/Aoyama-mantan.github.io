@@ -1,6 +1,6 @@
-# Aoyama-mantan · Personal Site
+# Aoyama-mantan · Blossom Personal Site
 
-零框架现代静态个人网站与文档归档系统，灵感源自 [clarelab.moe](https://clarelab.moe/) 的极简建筑雾景与瑞士信号红排版美学。
+零框架现代繁花个人网站与数字归档系统 —— 融合多色波斯菊（*Cosmos*）、丝绒与香槟玫瑰（*Rosa*）、晴空银莲与绣球花朵的无枝茎漫舞画布、标本图谱排版及昼夜双主题。
 
 ## 目录结构
 
@@ -11,7 +11,7 @@
 │   ├── styles/                   # 模块化 CSS（tokens / base / components）
 │   ├── scripts/                  # 模块化 ES Scripts（theme / backdrop / motion / main）
 │   └── templates/                # 首页与文章阅读页 HTML 模板
-├── scripts/build.py              # 静态构建脚本（输出至 dist/）
+├── scripts/build.py              # 静态构建脚本（输出至 dist/，支持站内 .md 互链改写）
 └── .github/workflows/deploy.yml  # GitHub Pages 官方 Actions 自动部署
 ```
 
@@ -19,8 +19,8 @@
 
 ```bash
 pip install -r scripts/requirements.txt
-python3 scripts/build.py
-python3 -m http.server 8000 --directory dist
+python scripts/build.py
+python -m http.server 8000 --directory dist
 ```
 
 ## 部署到 GitHub Pages
