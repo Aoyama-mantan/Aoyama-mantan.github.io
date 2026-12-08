@@ -163,8 +163,6 @@ export function initTheme() {
       syncSeedUI();
     });
 
-    setPopoverOpen(false);
-
     if (trigger) {
       const rect = trigger.getBoundingClientRect();
       window.dispatchEvent(
@@ -182,7 +180,12 @@ export function initTheme() {
 
   options.forEach((btn) => {
     btn.addEventListener('click', () => {
-      applySeed(btn.getAttribute('data-seed-btn'), btn);
+      const seed = btn.getAttribute('data-seed-btn');
+      if (seed === currentSeed()) {
+        setPopoverOpen(false);
+        return;
+      }
+      applySeed(seed, btn);
     });
   });
 
