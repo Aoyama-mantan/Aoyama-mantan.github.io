@@ -181,10 +181,7 @@ export function initTheme() {
   options.forEach((btn) => {
     btn.addEventListener('click', () => {
       const seed = btn.getAttribute('data-seed-btn');
-      if (seed === currentSeed()) {
-        setPopoverOpen(false);
-        return;
-      }
+      if (seed === currentSeed()) return;
       applySeed(seed, btn);
     });
   });
