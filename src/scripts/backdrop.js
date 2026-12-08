@@ -204,13 +204,45 @@ export function initBackdrop() {
     '#f05288', // 7: Berry Rose
   ];
 
-  let cachedDark = null;
+  const SEED_CANVAS_PALETTE = {
+    'morandi-berry': {
+      light: ['#6B7B93', '#C99DA9', '#A8B2C1', '#9C727F', '#8E89A6', '#B8988E', '#7B948F', '#C2AE86'],
+      dark:  ['#8FA0B8', '#D9AFB9', '#B8C2D1', '#B88D9A', '#ACA6C4', '#CBB0A6', '#98B0AB', '#D0BE9A'],
+    },
+    'morandi-sage': {
+      light: ['#8B9A8B', '#B4BFB2', '#9C7A74', '#B59F84', '#7C8E92', '#8C8D96', '#6D8272', '#BEB086'],
+      dark:  ['#A4B5A4', '#C2CEC0', '#BE9B95', '#C9B59B', '#99ABB0', '#A8A9B2', '#8BA391', '#CEC19B'],
+    },
+    'morandi-taupe': {
+      light: ['#7E6B63', '#B8A295', '#BA9A91', '#9E776F', '#B89882', '#918894', '#7D8994', '#7E8E85'],
+      dark:  ['#A38E85', '#CEB9AC', '#CEB0A7', '#BC958D', '#CCB09B', '#ACA3B0', '#9AA6B0', '#9BABA2'],
+    },
+    'morandi-taro': {
+      light: ['#9B8EA9', '#C5B9CE', '#9D798A', '#7D879C', '#B39A94', '#857799', '#7D918E', '#BCAF94'],
+      dark:  ['#B4A7C2', '#D4C9DC', '#B894A5', '#9CA6BA', '#C9B1AB', '#A395B8', '#99ADA9', '#CCC0A8'],
+    },
+    'morandi-mustard': {
+      light: ['#5E6D82', '#C9AE74', '#96A0AE', '#9E756B', '#BA9A6E', '#84879B', '#758C86', '#BA978E'],
+      dark:  ['#8696AD', '#D9C18A', '#B0BAC7', '#BA948A', '#CCB088', '#A2A5B8', '#93ABA4', '#CCAFA7'],
+    },
+    'morandi-terracotta': {
+      light: ['#BD8B82', '#8F9C91', '#A6736A', '#B8947A', '#7C8A91', '#8E8690', '#75877A', '#BFA97E'],
+      dark:  ['#D1A39A', '#A8B5AA', '#C29188', '#CCB099', '#9AA8AF', '#ACA4AE', '#93A698', '#CFC09B'],
+    },
+  };
+
+  let cachedKey = null;
   let spriteBank = null;
 
-  const getSprites = (dark) => {
-    if (spriteBank && cachedDark === dark) return spriteBank;
-    cachedDark = dark;
-    const colors = dark ? PALETTE_DARK : PALETTE_LIGHT;
+  const getSprites = (dark, seed) => {
+    const paletteKey = SEED_CANVAS_PALETTE[seed] ? seed : 'default';
+    const nextKey = `${dark ? 'd' : 'l'}:${paletteKey}`;
+    if (spriteBank && cachedKey === nextKey) return spriteBank;
+    cachedKey = nextKey;
+    const custom = SEED_CANVAS_PALETTE[seed];
+    const colors = custom
+      ? custom[dark ? 'dark' : 'light']
+      : (dark ? PALETTE_DARK : PALETTE_LIGHT);
     const kinds = ['rose', 'rose_mirror', 'cosmos', 'floret'];
     const bank = {};
     for (const k of kinds) {
@@ -268,7 +300,54 @@ export function initBackdrop() {
   let targetY = 0.5;
   let time = 0;
 
-  const spawnBloomBurst = (clientX, clientY, count = 12) => {
+  const SEED_HERO_COLOR = {
+    rosa: 0,
+    cosmos: 1,
+    azure: 4,
+    violet: 2,
+    vangogh: 3,
+    vermeer: 4,
+    monet: 1,
+    hokusai: 4,
+    matisse: 0,
+    sunflower: 5,
+    klimt: 5,
+    'morandi-berry': 0,
+    'morandi-sage': 0,
+    'morandi-taupe': 0,
+    'morandi-taro': 0,
+    'morandi-mustard': 0,
+    'morandi-terracotta': 0,
+  };
+
+  const SEED_DUO_PAIR = {
+    vangogh: [3, 6],
+    vermeer: [4, 5],
+    monet: [1, 4],
+    hokusai: [4, 1],
+    matisse: [0, 4],
+    sunflower: [5, 4],
+    klimt: [5, 6],
+    'morandi-berry': [0, 1],
+    'morandi-sage': [0, 1],
+    'morandi-taupe': [0, 1],
+    'morandi-taro': [0, 1],
+    'morandi-mustard': [0, 1],
+    'morandi-terracotta': [0, 1],
+  };
+
+  let cachedSurfaceBg = '';
+  let cachedHeroColorIdx = 0;
+
+  const refreshThemeTokens = () => {
+    const rootStyle = getComputedStyle(document.documentElement);
+    const surfaceVal = rootStyle.getPropertyValue('--md-sys-color-surface').trim();
+    cachedSurfaceBg = surfaceVal || (isDarkTheme() ? '#151113' : '#fcf8f7');
+    const seed = document.documentElement.getAttribute('data-seed') || 'rosa';
+    cachedHeroColorIdx = SEED_HERO_COLOR[seed] ?? 0;
+  };
+
+  const spawnBloomBurst = (clientX, clientY, count = 12, preferredColorIdx = null) => {
     if (reducedMotion || bursts.length > 60) return;
     const originX = clientX ?? width * 0.72;
     const originY = clientY ?? height * 0.45;
@@ -277,10 +356,18 @@ export function initBackdrop() {
       const spd = 1.0 + Math.random() * 2.5;
       const isEmblem = i % 2 === 0;
       const kinds = ['rose', 'cosmos', 'rose_mirror', 'floret'];
+      const activeSeed = document.documentElement.getAttribute('data-seed') || 'rosa';
+      const duoPair = SEED_DUO_PAIR[activeSeed];
+      const colorIdx =
+        duoPair && preferredColorIdx !== null
+          ? duoPair[i % 2]
+          : preferredColorIdx !== null && i % 2 === 0
+            ? preferredColorIdx
+            : i % 8;
       bursts.push({
         isEmblem,
         kind: kinds[i % kinds.length],
-        colorIdx: i % 8,
+        colorIdx,
         x: originX,
         y: originY,
         vx: Math.cos(ang) * spd + 0.28,
@@ -304,8 +391,10 @@ export function initBackdrop() {
 
   const draw = () => {
     const dark = isDarkTheme();
-    const bgHex = dark ? '#111016' : '#faf8f5';
-    const bank = getSprites(dark);
+    const activeSeed = document.documentElement.getAttribute('data-seed') || 'rosa';
+    if (!cachedSurfaceBg) refreshThemeTokens();
+    const bgHex = cachedSurfaceBg;
+    const bank = getSprites(dark, activeSeed);
 
     mouseX += (targetX - mouseX) * 0.05;
     mouseY += (targetY - mouseY) * 0.05;
@@ -354,10 +443,22 @@ export function initBackdrop() {
       }
 
       const drawSize = (b.r * scaleFactor) / 0.46;
-      const sprite = bank[b.kind][b.colorIdx % bank.colors.length];
+      const duoPair = SEED_DUO_PAIR[activeSeed];
+      let activeIdx = b.colorIdx;
+      let alphaScale = 1;
+      if (i === 7) {
+        activeIdx = cachedHeroColorIdx;
+      } else if (duoPair) {
+        if (i % 2 === 0) {
+          activeIdx = duoPair[i % 4 === 0 ? 0 : 1];
+        } else {
+          alphaScale = 0.58;
+        }
+      }
+      const sprite = bank[b.kind][activeIdx % bank.colors.length];
 
       ctx.save();
-      ctx.globalAlpha = dark ? b.alpha * 0.94 : b.alpha;
+      ctx.globalAlpha = (dark ? b.alpha * 0.94 : b.alpha) * alphaScale;
       ctx.translate(bx, by);
       ctx.rotate(angle);
       ctx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
@@ -431,19 +532,34 @@ export function initBackdrop() {
 
   window.addEventListener('garden:bloom', (e) => {
     const detail = e.detail || {};
-    spawnBloomBurst(detail.x, detail.y, 14);
+    spawnBloomBurst(
+      detail.x,
+      detail.y,
+      detail.count ?? 14,
+      typeof detail.colorIdx === 'number' ? detail.colorIdx : null
+    );
   });
 
   window.addEventListener('click', (e) => {
     if (e.target.closest('a, button, input, select, textarea, .doc-card')) return;
-    spawnBloomBurst(e.clientX, e.clientY, 10);
+    spawnBloomBurst(e.clientX, e.clientY, 10, cachedHeroColorIdx);
   });
 
   const themeObserver = new MutationObserver(() => {
+    refreshThemeTokens();
     if (reducedMotion) draw();
   });
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'data-seed'],
+  });
 
+  window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+    refreshThemeTokens();
+    if (reducedMotion) draw();
+  });
+
+  refreshThemeTokens();
   resize();
   draw();
 }

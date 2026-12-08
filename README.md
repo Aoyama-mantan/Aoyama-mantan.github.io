@@ -1,6 +1,6 @@
-# Aoyama-mantan · Blossom Personal Site
+# Aoyama-mantan · Blossom Personal Site (Material 3 Expressive Edition)
 
-零框架现代繁花个人网站与数字归档系统 —— 融合多色波斯菊（*Cosmos*）、丝绒与香槟玫瑰（*Rosa*）、晴空银莲与绣球花朵的无枝茎漫舞画布、标本图谱排版及昼夜双主题。
+零框架现代繁花个人网站与数字归档系统 —— 融合 **Material Design 3 / M3 Expressive** 语义化色彩阶梯（4 套花卉动态取色主题：`rosa` / `cosmos` / `azure` / `violet` 与昼夜自适应）、物理弹簧动效、版画玫瑰（*Rosa*）与多色波斯菊（*Cosmos*）无枝茎漫舞画布。
 
 ## 目录结构
 

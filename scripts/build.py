@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-framework modernist rose & blossom static site builder.
+"""Zero-framework Material 3 Expressive + Botanical Woodcut static site builder.
 
 Reads:
   - config/site.json
@@ -46,9 +46,9 @@ POSTS_DIR = ROOT / "content" / "posts"
 SCHEMATICS = {
     "rose_pipeline": (
         '<svg class="exhibit-schematic" viewBox="0 0 220 68" aria-hidden="true" fill="none">'
-        '<line x1="12" y1="34" x2="208" y2="34" stroke="currentColor" stroke-width="1" opacity="0.22"/>'
-        '<rect x="16" y="21" width="38" height="26" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
-        '<rect x="166" y="21" width="38" height="26" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
+        '<line x1="12" y1="34" x2="208" y2="34" stroke="currentColor" stroke-width="1.2" opacity="0.22"/>'
+        '<rect x="16" y="21" width="38" height="26" rx="8" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
+        '<rect x="166" y="21" width="38" height="26" rx="8" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
         '<g style="color:var(--red)">'
         '<use href="#emblem-labour-rose" x="83" y="7" width="54" height="54"/>'
         "</g>"
@@ -56,14 +56,14 @@ SCHEMATICS = {
     ),
     "cosmos_graph": (
         '<svg class="exhibit-schematic" viewBox="0 0 220 68" aria-hidden="true" fill="none">'
-        '<line x1="28" y1="14" x2="110" y2="34" stroke="var(--sky)" stroke-width="1.3"/>'
-        '<line x1="28" y1="54" x2="110" y2="34" stroke="var(--lavender)" stroke-width="1.3"/>'
-        '<line x1="110" y1="34" x2="192" y2="14" stroke="var(--apricot)" stroke-width="1.3"/>'
-        '<line x1="110" y1="34" x2="192" y2="54" stroke="var(--red)" stroke-width="1.3"/>'
-        '<circle cx="28" cy="14" r="4.5" fill="var(--sky)"/>'
-        '<circle cx="28" cy="54" r="4.5" fill="var(--lavender)"/>'
-        '<circle cx="192" cy="14" r="4.5" fill="var(--apricot)"/>'
-        '<circle cx="192" cy="54" r="4.5" fill="var(--red)"/>'
+        '<line x1="28" y1="14" x2="110" y2="34" stroke="var(--sky)" stroke-width="1.4"/>'
+        '<line x1="28" y1="54" x2="110" y2="34" stroke="var(--lavender)" stroke-width="1.4"/>'
+        '<line x1="110" y1="34" x2="192" y2="14" stroke="var(--apricot)" stroke-width="1.4"/>'
+        '<line x1="110" y1="34" x2="192" y2="54" stroke="var(--red)" stroke-width="1.4"/>'
+        '<circle cx="28" cy="14" r="5" fill="var(--sky)"/>'
+        '<circle cx="28" cy="54" r="5" fill="var(--lavender)"/>'
+        '<circle cx="192" cy="14" r="5" fill="var(--apricot)"/>'
+        '<circle cx="192" cy="54" r="5" fill="var(--red)"/>'
         '<g style="color:var(--apricot)">'
         '<use href="#emblem-cosmos" x="84" y="8" width="52" height="52"/>'
         "</g>"
@@ -79,9 +79,9 @@ SCHEMATICS = {
         '<use href="#emblem-labour-rose" x="82" y="12" width="44" height="44"/>'
         "</g>"
         '<text x="134" y="38" font-size="12" fill="currentColor" opacity="0.5">→</text>'
-        '<rect x="150" y="18" width="54" height="32" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
-        '<line x1="158" y1="28" x2="190" y2="28" stroke="var(--red)" stroke-width="2"/>'
-        '<line x1="158" y1="38" x2="196" y2="38" stroke="var(--lavender)" stroke-width="2"/>'
+        '<rect x="150" y="18" width="54" height="32" rx="8" fill="var(--surface-solid)" stroke="currentColor" stroke-width="1" opacity="0.65"/>'
+        '<line x1="158" y1="28" x2="190" y2="28" stroke="var(--red)" stroke-width="2" stroke-linecap="round"/>'
+        '<line x1="158" y1="38" x2="196" y2="38" stroke="var(--lavender)" stroke-width="2" stroke-linecap="round"/>'
         "</svg>"
     ),
 }
@@ -263,6 +263,22 @@ def build() -> None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_bytes(rendered.encode("utf-8"))
 
+    # Render interactive slide deck page (dist/slides/index.html)
+    slides_tpl_path = ROOT / "src" / "templates" / "slides.html"
+    if slides_tpl_path.exists():
+        slides_tpl = slides_tpl_path.read_text(encoding="utf-8")
+        slides_html = (
+            slides_tpl
+            .replace("{{root}}", "../")
+            .replace("{{v}}", asset_v)
+            .replace("{{site_name}}", html.escape(site["name"]))
+            .replace("{{site_name_upper}}", html.escape(site["name"].upper()))
+            .replace("{{year}}", html.escape(site["year"]))
+        )
+        slides_out = DIST / "slides" / "index.html"
+        slides_out.parent.mkdir(parents=True, exist_ok=True)
+        slides_out.write_bytes(slides_html.encode("utf-8"))
+
     # Render index sections
     about_paragraphs = "\n".join(f"              <p>{p}</p>" for p in about["paragraphs"])
     trace_items = "\n".join(
@@ -273,10 +289,11 @@ def build() -> None:
     telemetry_rows_list = []
     for row in about["telemetry"]:
         beacon = '<span class="beacon" aria-hidden="true"></span>' if row.get("beacon") else ""
+        seed_attr = ' data-telemetry-palette' if row["label"].upper() == "PALETTE" else ""
         telemetry_rows_list.append(
             f'              <div class="telemetry-row">'
             f'<span class="telemetry-label">{beacon}{html.escape(row["label"])}</span>'
-            f'<span class="telemetry-val">{html.escape(row["value"])}</span></div>'
+            f'<span class="telemetry-val"{seed_attr}>{html.escape(row["value"])}</span></div>'
         )
     telemetry_rows_list.append(
         f'              <div class="telemetry-row">'
@@ -285,15 +302,25 @@ def build() -> None:
     )
     telemetry_rows = "\n".join(telemetry_rows_list)
 
-    # Filter bar + post rows
+    # M3 Filter Chips + post rows
     types = sorted({p["type"] for p in posts})
-    if len(types) > 1:
-        btns = ['<button type="button" class="filter-btn is-active" data-filter="all">ALL</button>']
+    if len(types) >= 1:
+        btns = [
+            '<button type="button" class="filter-btn is-active" data-filter="all">'
+            '<span class="chip-check" aria-hidden="true">✓</span><span>ALL</span></button>'
+        ]
         for t in types:
-            btns.append(f'<button type="button" class="filter-btn" data-filter="{html.escape(t, quote=True)}">{html.escape(t)}</button>')
+            btns.append(
+                f'<button type="button" class="filter-btn" data-filter="{html.escape(t, quote=True)}">'
+                f'<span class="chip-check" aria-hidden="true">✓</span><span>{html.escape(t)}</span></button>'
+            )
         filter_bar = f'<div class="filter-bar" role="group" aria-label="按分类筛选">{"".join(btns)}</div>'
     else:
-        filter_bar = '<span class="micro">SORTED BY DATE DESCENDING</span>'
+        filter_bar = (
+            '<div class="filter-bar" role="group" aria-label="归档排序">'
+            '<span class="m3-assist-chip">✿ SORTED BY DATE</span>'
+            '</div>'
+        )
 
     if not posts:
         post_rows = (

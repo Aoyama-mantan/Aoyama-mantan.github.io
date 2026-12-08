@@ -16,6 +16,10 @@
     ],
     "trace": [
       {
+        "title": "Material 3 Expressive",
+        "meta": "2026.11 · Dynamic Floral Tokens & Motion"
+      },
+      {
         "title": "Multicolor Blossom Edition",
         "meta": "2026.11 · Stemless Floating Flora"
       },
@@ -36,11 +40,11 @@
       },
       {
         "label": "PALETTE",
-        "value": "COSMOS · ROSA · AZURE"
+        "value": "M3 · ROSA CRIMSON"
       },
       {
         "label": "STACK",
-        "value": "VANILLA · PYTHON"
+        "value": "M3 TOKENS · PYTHON"
       }
     ]
   },

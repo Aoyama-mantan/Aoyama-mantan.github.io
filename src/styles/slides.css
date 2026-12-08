@@ -1,0 +1,532 @@
+/* ==========================================================================
+   Interactive M3 Expressive Slide Deck — Botanical & Minimalist PPT Stage
+   ========================================================================== */
+
+.slides-shell {
+  position: relative;
+  z-index: 10;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vh, 38px) var(--left) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Top Deck Meta & Controls ---------- */
+.deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.deck-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-glass-strong);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+}
+
+.deck-controls-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 16px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-glass-strong);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s ease,
+              color 0.22s ease,
+              border-color 0.22s ease,
+              transform 0.3s var(--md-sys-motion-spring);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.deck-chip-btn:hover {
+  background: var(--md-sys-state-hover);
+  color: var(--md-sys-color-on-surface);
+}
+
+.deck-chip-btn.is-active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: transparent;
+}
+
+/* ---------- Main 16:9 M3 Stage Card ---------- */
+.slide-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(390px, 54vh, 520px);
+  background: var(--md-sys-color-surface-glass-strong);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+  border-radius: var(--md-sys-shape-xl);
+  box-shadow: var(--md-sys-elevation-2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide-progress-track {
+  width: 100%;
+  height: 4px;
+  background: var(--md-sys-color-surface-container-high);
+  overflow: hidden;
+  flex: none;
+}
+
+.slide-progress-fill {
+  height: 100%;
+  width: 12.5%;
+  background: var(--md-sys-color-primary);
+  border-radius: 0 4px 4px 0;
+  transition: width 0.42s var(--md-sys-motion-emphasized);
+}
+
+.slide-viewport {
+  position: relative;
+  flex: 1;
+  display: grid;
+}
+
+.slide-item {
+  grid-area: 1 / 1;
+  padding: clamp(24px, 4vw, 44px) clamp(24px, 4.5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.985);
+  transition: opacity 0.36s var(--md-sys-motion-emphasized),
+              transform 0.44s var(--md-sys-motion-spring-soft),
+              visibility 0.36s;
+  pointer-events: none;
+}
+
+.slide-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Two-column slide layout (Text left + Minimalist Doodle right) */
+.slide-split {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(20px, 4vw, 44px);
+  align-items: center;
+}
+
+.slide-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.slide-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  width: fit-content;
+}
+
+.slide-headline {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--md-sys-color-on-surface);
+  margin: 0 0 14px;
+}
+
+.slide-headline--italic {
+  font-style: italic;
+}
+
+.slide-sub {
+  font-family: var(--sans);
+  font-size: clamp(0.92rem, 1.3vw, 1.04rem);
+  line-height: 1.75;
+  color: var(--md-sys-color-on-surface-variant);
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* Highlighted Callout Box inside PPT */
+.slide-callout {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: var(--md-sys-shape-md);
+  background: var(--md-sys-color-surface-container);
+  border-left: 4px solid var(--md-sys-color-primary);
+  font-family: var(--sans);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--md-sys-color-on-surface);
+}
+
+.slide-callout strong {
+  color: var(--md-sys-color-primary);
+}
+
+.slide-callout--stamp {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-left: none;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.slide-callout--stamp strong {
+  color: var(--md-sys-color-on-primary);
+}
+
+/* Minimalist PPT Doodle & Data Visualization Box */
+.slide-doodle-box {
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  border-radius: var(--md-sys-shape-lg);
+  padding: 18px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 248px;
+}
+
+.slide-doodle-box svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  display: block;
+  font-family: var(--mono);
+}
+
+.slide-doodle-caption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+
+/* Data-Viz Micro Animations when Slide is Active */
+.viz-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.65s var(--md-sys-motion-emphasized);
+}
+
+.slide-item.is-active .viz-bar {
+  transform: scaleX(1);
+}
+
+.viz-line {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 0.9s var(--md-sys-motion-emphasized);
+}
+
+.slide-item.is-active .viz-line {
+  stroke-dashoffset: 0;
+}
+
+.viz-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 0.5s var(--md-sys-motion-spring), opacity 0.35s ease;
+}
+
+.slide-item.is-active .viz-pop {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Comparison Table inside Slide 7 */
+.slide-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 8px;
+  border-radius: var(--md-sys-shape-md);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+}
+
+.slide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+}
+
+.slide-table th,
+.slide-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+}
+
+.slide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.slide-table th {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container);
+}
+
+.slide-table td strong {
+  color: var(--md-sys-color-primary);
+}
+
+/* ---------- Bottom Stage Navigation Bar ---------- */
+.slide-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--md-sys-color-surface-container-low);
+  border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
+}
+
+.slide-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.slide-dot-btn {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: var(--md-sys-color-outline-variant);
+  cursor: pointer;
+  transition: width 0.3s var(--md-sys-motion-spring),
+              background-color 0.25s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.slide-dot-btn:hover {
+  background: var(--md-sys-color-outline);
+}
+
+.slide-dot-btn.is-active {
+  width: 26px;
+  background: var(--md-sys-color-primary);
+}
+
+.slide-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slide-counter {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--md-sys-color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+
+.slide-counter span {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+}
+
+.slide-arrow-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 18px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  transition: background-color 0.22s ease,
+              color 0.22s ease,
+              transform 0.3s var(--md-sys-motion-spring),
+              opacity 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.slide-arrow-btn--primary {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.slide-arrow-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.slide-arrow-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.slide-arrow-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* ---------- Speaker Notes Card (旁白台词) ---------- */
+.speaker-notes-card {
+  background: var(--md-sys-color-surface-glass-strong);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+  border-radius: var(--md-sys-shape-lg);
+  padding: 20px 26px;
+  box-shadow: var(--md-sys-elevation-1);
+  transition: opacity 0.25s ease, transform 0.3s var(--md-sys-motion-emphasized);
+}
+
+.speaker-notes-card[hidden] {
+  display: none;
+}
+
+.speaker-notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.speaker-notes-label {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.speaker-notes-body {
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: var(--md-sys-color-on-surface);
+  margin: 0;
+}
+
+.speaker-notes-body p {
+  margin: 0 0 0.7em;
+}
+
+.speaker-notes-body p:last-child {
+  margin-bottom: 0;
+}
+
+.speaker-notes-body em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.82em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.speaker-notes-body strong {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+}
+
+/* ---------- Fullscreen Deck Presentation Mode ---------- */
+.slides-shell:fullscreen {
+  background: var(--md-sys-color-surface);
+  padding: 24px 48px;
+  max-width: none;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.slides-shell:fullscreen .slide-stage {
+  min-height: 68vh;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .slide-split {
+    grid-template-columns: 1fr;
+  }
+  .slide-doodle-box {
+    min-height: 160px;
+  }
+  .slide-footer-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .slide-dots {
+    justify-content: center;
+  }
+  .slide-nav-actions {
+    justify-content: space-between;
+  }
+}
