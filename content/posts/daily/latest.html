@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>每日学习推送 · 2026-12-14</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #171a23;
+    --border: #272c3a;
+    --text: #e6e8ef;
+    --muted: #939bb0;
+    --accent: #6c8cff;
+    --green: #3ddc97;
+    --amber: #f7b955;
+    --red: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  h1 { margin: 0; font-size: 22px; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .anchor-box {
+    background: linear-gradient(135deg, rgba(108,140,255,0.12), rgba(61,220,151,0.08));
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #222738; color: var(--muted); }
+  .task-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.06);
+    cursor: pointer;
+  }
+  .task-row:last-child { border-bottom: none; }
+  .task-row input { margin-top: 4px; accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+  .task-row.done span.txt { text-decoration: line-through; color: var(--muted); }
+  .task-tag { margin-left: auto; font-size: 11px; color: var(--accent); white-space: nowrap; }
+  .progress-wrap { height: 8px; background: #232838; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: width .25s; }
+  .timer-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .timer-display { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--green); }
+  button {
+    background: #23293d; color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 12px; cursor: pointer; font-size: 13px;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #0b0e14; font-weight: 600; border: none; }
+  canvas { width: 100%; height: 240px; background: #10131b; border-radius: 10px; border: 1px solid var(--border); display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .controls input[type=range] { vertical-align: middle; }
+  pre.prompt {
+    background: #10131b; border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    white-space: pre-wrap; font-size: 13px; color: #cfd6ea; margin: 0 0 10px;
+  }
+  .ddl-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+  .ddl-id { color: var(--accent); font-weight: 600; min-width: 44px; }
+  .ddl-title { flex: 1; }
+  .ddl-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #222738; color: var(--muted); white-space: nowrap; }
+  .ddl-badge.urgent { background: rgba(255,107,107,0.16); color: var(--red); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>📅 每日学习推送 · 2026-12-14</h1>
+      <div class="subtitle">Day C · 剑雅听力精听 + 代码函数/循环重构 + d2l 全卷积网络 FCN &amp; 注意力铺垫 (p.635-641)</div>
+    </div>
+    <div style="min-width: 220px;">
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+        <span>今日三线完成度</span><span id="pct-label">0%</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="pct-bar"></div></div>
+    </div>
+  </header>
+
+  <div class="anchor-box">
+    <strong>⚓ 痛点锚点：</strong>我不想在 3 个月后回头看，发现自己依然停留在原地、只靠刷手机和虚幻的忙碌感麻痹自己。
+  </div>
+
+  <div class="card" style="margin-bottom: 20px;">
+    <h2>⏱️ 6 小时全大脑深度专注计时器 <span class="pill">去预热 · 开机即全速</span></h2>
+    <div class="timer-box">
+      <div class="timer-display" id="timer">50:00</div>
+      <button class="primary" onclick="startTimer()">开始 50m 专注块</button>
+      <button onclick="pauseTimer()">暂停</button>
+      <button onclick="resetTimer()">重置</button>
+      <span style="font-size:13px; color:var(--muted);" id="blocks-done">今日已完成全大脑块：0 / 6</span>
+      <button onclick="addBlock()">+1 完成块</button>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h2>🇬🇧 备考雅思 <span class="pill">目标 4×7+</span></h2>
+      <div id="list-ielts"></div>
+    </div>
+    <div class="card">
+      <h2>💻 锻炼代码 <span class="pill">拒绝理解债</span></h2>
+      <div id="list-coding"></div>
+    </div>
+    <div class="card">
+      <h2>🧠 深度学习 <span class="pill">概念+复现</span></h2>
+      <div id="list-dl"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>🔬 3B1B 交互实验室 <span class="pill" id="lab-pill">交互直觉</span></h2>
+      <canvas id="lab-canvas" width="520" height="240"></canvas>
+      <div class="controls" id="lab-controls"></div>
+    </div>
+
+    <div class="card">
+      <h2>🤖 今日 AI 费曼拷问 &amp; 雅思模拟 Prompt <span class="pill">一键复制</span></h2>
+      <pre class="prompt" id="feynman-prompt">请对我进行两项检验：
+1. 深度学习（d2l p.635 FCN）：全卷积网络（FCN）是如何把分类骨干网络（如 ResNet）改造成像素级语义分割网络的？为什么要用 1×1 卷积替换全连接层？
+2. 雅思 A 类写作（目标 7.5）：请批改我写的 Task 2 主体段，重点指出逻辑跳跃和中式英文表达，并给出 7.5 分示范改写。</pre>
+      <button class="primary" onclick="copyPrompt()">📋 复制今日拷问 Prompt</button>
+      <span id="copy-msg" style="font-size:12px; color:var(--green); margin-left:8px;"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 近期里程碑与 DDL（同步自 <code>_tasks.md</code>）</h2>
+    <div class="ddl-item"><span class="ddl-id">T008</span><span class="ddl-title">雅思A类基线模考：用剑雅18/19限时完成1套（听/读/写）定出当前分项基线（目标2027春7.5）</span><span class="ddl-badge ">剩 6 天 (2026-12-20)</span></div>
+<div class="ddl-item"><span class="ddl-id">T013</span><span class="ddl-title">d2l第13章收尾：完成R-CNN系列(p.617)→语义分割与FCN(p.623-641)→Kaggle实战(p.650)</span><span class="ddl-badge ">剩 10 天 (2026-12-24)</span></div>
+<div class="ddl-item"><span class="ddl-id">T003</span><span class="ddl-title">云计算实验报告</span><span class="ddl-badge ">剩 13 天 (2026-12-27)</span></div>
+<div class="ddl-item"><span class="ddl-id">T009</span><span class="ddl-title">雅思阅读与词汇：每日1篇同主题英文长文（窄式阅读）+ 高速过300核心词</span><span class="ddl-badge ">剩 13 天 (2026-12-27)</span></div>
+<div class="ddl-item"><span class="ddl-id">T010</span><span class="ddl-title">雅思口语写作AI闭环：每周3次15分钟AI考官模拟 + A类小/大作文段落逐句升格</span><span class="ddl-badge ">剩 13 天 (2026-12-27)</span></div>
+<div class="ddl-item"><span class="ddl-id">T011</span><span class="ddl-title">代码零基础爬坡：完成Python基础语法+LeetCode前15道Easy题（每日1题，手写不抄）</span><span class="ddl-badge ">剩 13 天 (2026-12-27)</span></div>
+<div class="ddl-item"><span class="ddl-id">T012</span><span class="ddl-title">代码实战衔接：在pytorch_learn手敲d2l核心模块（IoU/转置卷积/FCN）并口述张量shape变化</span><span class="ddl-badge ">剩 17 天 (2026-12-31)</span></div>
+<div class="ddl-item"><span class="ddl-id">T014</span><span class="ddl-title">d2l第14章预训练：学完Word2Vec(p.668)与BERT(p.701)并手写1个最小Attention/BERT块</span><span class="ddl-badge ">剩 17 天 (2026-12-31)</span></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "zhihu_daily_os_2026-12-14";
+const TASKS = {"ielts": [{"id": "i1", "text": "【小脑碎片】通勤/休息时盲听 1 篇剑雅听力 Section 1/2，熟悉数字、地名与转折信号词", "tag": "20 min"}, {"id": "i2", "text": "【精听跟读】挑出听力中没听清的 5 句话，反复听写并模仿连读跟读 3 遍", "tag": "20 min"}, {"id": "i3", "text": "【A 类大作文】用 15 分钟写 1 个 Task 2 主体段（观点句 + 解释 + 例子），让 AI 按 7.5 分标准逐句升格", "tag": "25 min"}], "coding": [{"id": "c1", "text": "【Easy 刷题】手写 1 道双指针/数组入门题（如 283.移动零 / 26.删除有序数组中的重复项），独立运行通过", "tag": "35 min"}, {"id": "c2", "text": "【代码整理】把自己这周写的 Python 练习代码封装成带清晰函数名和注释的小脚本，并用 git commit 保存", "tag": "20 min"}], "dl": [{"id": "d1", "text": "【d2l 推进】阅读《动手学深度学习》p.635「全卷积网络 (FCN)」并浏览 p.650 Kaggle CIFAR-10 实战骨架", "tag": "50 min"}, {"id": "d2", "text": "【交互实验室】拖动下方「梯度下降与学习率交互实验室」，观察训练微调（Fine-tuning）时学习率过大为什么会震荡", "tag": "15 min"}]};
+const LAB_MODE = "gd";
+
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checked":{},"blocks":0}');
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function renderLists() {
+  let total = 0, done = 0;
+  for (const [key, items] of Object.entries(TASKS)) {
+    const el = document.getElementById("list-" + key);
+    el.innerHTML = "";
+    items.forEach(item => {
+      total++;
+      const isDone = !!state.checked[item.id];
+      if (isDone) done++;
+      const row = document.createElement("label");
+      row.className = "task-row" + (isDone ? " done" : "");
+      row.innerHTML = `<input type="checkbox" ${isDone ? "checked" : ""} />` +
+        `<span class="txt">${item.text}</span><span class="task-tag">${item.tag}</span>`;
+      row.querySelector("input").addEventListener("change", (e) => {
+        state.checked[item.id] = e.target.checked;
+        saveState();
+        renderLists();
+      });
+      el.appendChild(row);
+    });
+  }
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("pct-label").textContent = pct + "% (" + done + "/" + total + ")";
+  document.getElementById("pct-bar").style.width = pct + "%";
+  document.getElementById("blocks-done").textContent = "今日已完成全大脑块：" + (state.blocks || 0) + " / 6";
+}
+renderLists();
+
+// Focus Timer
+let secondsLeft = 50 * 60, timerId = null;
+function updateTimer() {
+  const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const s = String(secondsLeft % 60).padStart(2, "0");
+  document.getElementById("timer").textContent = m + ":" + s;
+}
+function startTimer() {
+  if (timerId) return;
+  timerId = setInterval(() => {
+    if (secondsLeft > 0) { secondsLeft--; updateTimer(); }
+    else { clearInterval(timerId); timerId = null; addBlock(); resetTimer(); }
+  }, 1000);
+}
+function pauseTimer() { clearInterval(timerId); timerId = null; }
+function resetTimer() { pauseTimer(); secondsLeft = 50 * 60; updateTimer(); }
+function addBlock() { state.blocks = (state.blocks || 0) + 1; saveState(); renderLists(); }
+
+function copyPrompt() {
+  navigator.clipboard.writeText(document.getElementById("feynman-prompt").textContent).then(() => {
+    document.getElementById("copy-msg").textContent = "已复制到剪贴板！";
+    setTimeout(() => document.getElementById("copy-msg").textContent = "", 2000);
+  });
+}
+
+// Interactive 3B1B-style Canvas Lab
+const canvas = document.getElementById("lab-canvas");
+const ctx = canvas.getContext("2d");
+const ctrl = document.getElementById("lab-controls");
+
+if (LAB_MODE === "iou") {
+  document.getElementById("lab-pill").textContent = "目标检测 IoU 交并比交互（可拖动红框）";
+  ctrl.innerHTML = `<span id="iou-readout">拖动蓝色/红色预测框，实时观察 IoU 与 0.5 / 0.75 阈值判定</span>`;
+  let pred = { x: 210, y: 58, w: 140, h: 115 };
+  const gt = { x: 165, y: 48, w: 145, h: 120 };
+  let dragging = false, offX = 0, offY = 0;
+
+  function calcIoU(a, b) {
+    const x1 = Math.max(a.x, b.x), y1 = Math.max(a.y, b.y);
+    const x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);
+    const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+    const union = a.w * a.h + b.w * b.h - inter;
+    return { inter, union, iou: union > 0 ? inter / union : 0, x1, y1, x2, y2 };
+  }
+
+  function drawIoU() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const r = calcIoU(gt, pred);
+    // Ground Truth
+    ctx.strokeStyle = "#3ddc97"; ctx.lineWidth = 2.5;
+    ctx.strokeRect(gt.x, gt.y, gt.w, gt.h);
+    ctx.fillStyle = "rgba(61,220,151,0.12)"; ctx.fillRect(gt.x, gt.y, gt.w, gt.h);
+    // Prediction
+    ctx.strokeStyle = "#ff6b6b"; ctx.lineWidth = 2.5;
+    ctx.strokeRect(pred.x, pred.y, pred.w, pred.h);
+    ctx.fillStyle = "rgba(255,107,107,0.12)"; ctx.fillRect(pred.x, pred.y, pred.w, pred.h);
+    // Intersection
+    if (r.x2 > r.x1 && r.y2 > r.y1) {
+      ctx.fillStyle = "rgba(108,140,255,0.38)";
+      ctx.fillRect(r.x1, r.y1, r.x2 - r.x1, r.y2 - r.y1);
+    }
+    const status = r.iou >= 0.75 ? "极佳 (≥0.75)" : (r.iou >= 0.5 ? "正样本/命中 (≥0.50)" : "负样本/未命中 (<0.50)");
+    ctx.fillStyle = "#e6e8ef"; ctx.font = "13px sans-serif";
+    ctx.fillText("绿框: Ground Truth   |   红框: YOLO 预测框（鼠标拖动）", 14, 22);
+    ctx.fillStyle = r.iou >= 0.5 ? "#3ddc97" : "#ff6b6b";
+    ctx.fillText("IoU = " + r.iou.toFixed(3) + "  →  " + status, 14, 226);
+  }
+  canvas.addEventListener("mousedown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+    if (mx >= pred.x && mx <= pred.x + pred.w && my >= pred.y && my <= pred.y + pred.h) {
+      dragging = true; offX = mx - pred.x; offY = my - pred.y;
+    }
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!dragging) return;
+    const rect = canvas.getBoundingClientRect();
+    pred.x = Math.max(0, Math.min(canvas.width - pred.w, (e.clientX - rect.left) * (canvas.width / rect.width) - offX));
+    pred.y = Math.max(28, Math.min(canvas.height - pred.h - 24, (e.clientY - rect.top) * (canvas.height / rect.height) - offY));
+    drawIoU();
+  });
+  window.addEventListener("mouseup", () => dragging = false);
+  drawIoU();
+} else if (LAB_MODE === "gd") {
+  document.getElementById("lab-pill").textContent = "梯度下降 & 学习率交互";
+  ctrl.innerHTML = `
+    <label>学习率 lr: <strong id="lr-v">0.15</strong> <input type="range" id="lr" min="0.02" max="1.05" step="0.01" value="0.15"></label>
+    <label>动量 β: <strong id="beta-v">0.50</strong> <input type="range" id="beta" min="0" max="0.95" step="0.05" value="0.50"></label>
+    <button onclick="drawGD()">重绘轨迹</button>`;
+  function drawGD() {
+    const lr = parseFloat(document.getElementById("lr").value);
+    const beta = parseFloat(document.getElementById("beta").value);
+    document.getElementById("lr-v").textContent = lr.toFixed(2);
+    document.getElementById("beta-v").textContent = beta.toFixed(2);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Draw parabola f(x) = x^2
+    ctx.strokeStyle = "#3a4258"; ctx.lineWidth = 2; ctx.beginPath();
+    for (let px = 0; px <= canvas.width; px += 4) {
+      const x = (px - canvas.width / 2) / 90;
+      const py = canvas.height - 24 - (x * x) * 28;
+      px === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    let x = -2.2, v = 0;
+    ctx.strokeStyle = "#3ddc97"; ctx.fillStyle = "#6c8cff"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let step = 0; step < 18; step++) {
+      const px = canvas.width / 2 + x * 90;
+      const py = canvas.height - 24 - (x * x) * 28;
+      step === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      ctx.fillRect(px - 3, py - 3, 6, 6);
+      const grad = 2 * x;
+      v = beta * v + (1 - beta) * grad;
+      x = x - lr * v;
+      if (Math.abs(x) > 4) break;
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#939bb0"; ctx.font = "12px sans-serif";
+    ctx.fillText("L(w) = w²   |   终点 w ≈ " + x.toFixed(3), 14, 22);
+  }
+  document.getElementById("lr").addEventListener("input", drawGD);
+  document.getElementById("beta").addEventListener("input", drawGD);
+  drawGD();
+} else {
+  document.getElementById("lab-pill").textContent = "Softmax 温度 T 与注意力分布";
+  ctrl.innerHTML = `<label>Temperature T: <strong id="t-v">1.00</strong> <input type="range" id="temp" min="0.1" max="3.0" step="0.05" value="1.0"></label>`;
+  const logits = [2.4, 1.5, 0.8, 0.2, -0.5];
+  function drawSoftmax() {
+    const T = parseFloat(document.getElementById("temp").value);
+    document.getElementById("t-v").textContent = T.toFixed(2);
+    const exps = logits.map(z => Math.exp(z / T));
+    const sum = exps.reduce((a, b) => a + b, 0);
+    const probs = exps.map(e => e / sum);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const barW = 64, gap = 24, startX = 48;
+    probs.forEach((p, i) => {
+      const h = p * 165;
+      const x = startX + i * (barW + gap);
+      const y = canvas.height - 32 - h;
+      ctx.fillStyle = i === 0 ? "#3ddc97" : "#6c8cff";
+      ctx.fillRect(x, y, barW, h);
+      ctx.fillStyle = "#e6e8ef"; ctx.font = "12px sans-serif";
+      ctx.fillText((p * 100).toFixed(1) + "%", x + 12, y - 6);
+      ctx.fillStyle = "#939bb0";
+      ctx.fillText("k" + (i + 1) + " (" + logits[i] + ")", x + 6, canvas.height - 12);
+    });
+  }
+  document.getElementById("temp").addEventListener("input", drawSoftmax);
+  drawSoftmax();
+}
+</script>
+</body>
+</html>
